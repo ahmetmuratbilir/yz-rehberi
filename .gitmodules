@@ -1,0 +1,1338 @@
+[submodule "microsoft__generative-ai-for-beginners"]
+	path = dallar/01-ogrenme/microsoft__generative-ai-for-beginners/kaynak
+	url = https://github.com/microsoft/generative-ai-for-beginners.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "microsoft__ai-agents-for-beginners"]
+	path = dallar/01-ogrenme/microsoft__ai-agents-for-beginners/kaynak
+	url = https://github.com/microsoft/ai-agents-for-beginners.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "microsoft__ML-For-Beginners"]
+	path = dallar/01-ogrenme/microsoft__ML-For-Beginners/kaynak
+	url = https://github.com/microsoft/ML-For-Beginners.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "microsoft__AI-For-Beginners"]
+	path = dallar/01-ogrenme/microsoft__AI-For-Beginners/kaynak
+	url = https://github.com/microsoft/AI-For-Beginners.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "rasbt__LLMs-from-scratch"]
+	path = dallar/01-ogrenme/rasbt__LLMs-from-scratch/kaynak
+	url = https://github.com/rasbt/LLMs-from-scratch.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "mlabonne__llm-course"]
+	path = dallar/01-ogrenme/mlabonne__llm-course/kaynak
+	url = https://github.com/mlabonne/llm-course.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "d2l-ai__d2l-en"]
+	path = dallar/01-ogrenme/d2l-ai__d2l-en/kaynak
+	url = https://github.com/d2l-ai/d2l-en.git
+	branch = master
+	shallow = true
+	update = none
+[submodule "d2l-ai__d2l-zh"]
+	path = dallar/01-ogrenme/d2l-ai__d2l-zh/kaynak
+	url = https://github.com/d2l-ai/d2l-zh.git
+	branch = master
+	shallow = true
+	update = none
+[submodule "rohitg00__ai-engineering-from-scratch"]
+	path = dallar/01-ogrenme/rohitg00__ai-engineering-from-scratch/kaynak
+	url = https://github.com/rohitg00/ai-engineering-from-scratch.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "ed-donner__llm_engineering"]
+	path = dallar/01-ogrenme/ed-donner__llm_engineering/kaynak
+	url = https://github.com/ed-donner/llm_engineering.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "DataTalksClub__llm-zoomcamp"]
+	path = dallar/01-ogrenme/DataTalksClub__llm-zoomcamp/kaynak
+	url = https://github.com/DataTalksClub/llm-zoomcamp.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "Developer-Y__cs-video-courses"]
+	path = dallar/01-ogrenme/Developer-Y__cs-video-courses/kaynak
+	url = https://github.com/Developer-Y/cs-video-courses.git
+	branch = master
+	shallow = true
+	update = none
+[submodule "datawhalechina__hello-agents"]
+	path = dallar/01-ogrenme/datawhalechina__hello-agents/kaynak
+	url = https://github.com/datawhalechina/hello-agents.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "bojieli__ai-agent-book"]
+	path = dallar/01-ogrenme/bojieli__ai-agent-book/kaynak
+	url = https://github.com/bojieli/ai-agent-book.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "WenyuChiou__awesome-agentic-ai-zh"]
+	path = dallar/01-ogrenme/WenyuChiou__awesome-agentic-ai-zh/kaynak
+	url = https://github.com/WenyuChiou/awesome-agentic-ai-zh.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "dipakkr__awesome-ai-engineering"]
+	path = dallar/01-ogrenme/dipakkr__awesome-ai-engineering/kaynak
+	url = https://github.com/dipakkr/awesome-ai-engineering.git
+	branch = master
+	shallow = true
+	update = none
+[submodule "steven2358__awesome-generative-ai"]
+	path = dallar/01-ogrenme/steven2358__awesome-generative-ai/kaynak
+	url = https://github.com/steven2358/awesome-generative-ai.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "ikaijua__Awesome-AITools"]
+	path = dallar/01-ogrenme/ikaijua__Awesome-AITools/kaynak
+	url = https://github.com/ikaijua/Awesome-AITools.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "Shubhamsaboo__awesome-llm-apps"]
+	path = dallar/01-ogrenme/Shubhamsaboo__awesome-llm-apps/kaynak
+	url = https://github.com/Shubhamsaboo/awesome-llm-apps.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "Arindam200__awesome-ai-apps"]
+	path = dallar/01-ogrenme/Arindam200__awesome-ai-apps/kaynak
+	url = https://github.com/Arindam200/awesome-ai-apps.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "WangRongsheng__awesome-LLM-resources"]
+	path = dallar/01-ogrenme/WangRongsheng__awesome-LLM-resources/kaynak
+	url = https://github.com/WangRongsheng/awesome-LLM-resources.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "AiHubCN__Awesome-Chinese-LLM"]
+	path = dallar/01-ogrenme/AiHubCN__Awesome-Chinese-LLM/kaynak
+	url = https://github.com/AiHubCN/Awesome-Chinese-LLM.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "hijkzzz__Awesome-LLM-Strawberry"]
+	path = dallar/01-ogrenme/hijkzzz__Awesome-LLM-Strawberry/kaynak
+	url = https://github.com/hijkzzz/Awesome-LLM-Strawberry.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "BradyFU__Awesome-Multimodal-Large-Language-Models"]
+	path = dallar/01-ogrenme/BradyFU__Awesome-Multimodal-Large-Language-Models/kaynak
+	url = https://github.com/BradyFU/Awesome-Multimodal-Large-Language-Models.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "binhnguyennus__awesome-scalability"]
+	path = dallar/01-ogrenme/binhnguyennus__awesome-scalability/kaynak
+	url = https://github.com/binhnguyennus/awesome-scalability.git
+	branch = master
+	shallow = true
+	update = none
+[submodule "Snailclimb__JavaGuide"]
+	path = dallar/01-ogrenme/Snailclimb__JavaGuide/kaynak
+	url = https://github.com/Snailclimb/JavaGuide.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "HKUDS__DeepTutor"]
+	path = dallar/01-ogrenme/HKUDS__DeepTutor/kaynak
+	url = https://github.com/HKUDS/DeepTutor.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "a16z-infra__llm-app-stack"]
+	path = dallar/01-ogrenme/a16z-infra__llm-app-stack/kaynak
+	url = https://github.com/a16z-infra/llm-app-stack.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "Tongji-KGLLM__RAG-Survey"]
+	path = dallar/01-ogrenme/Tongji-KGLLM__RAG-Survey/kaynak
+	url = https://github.com/Tongji-KGLLM/RAG-Survey.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "google-research__bert"]
+	path = dallar/02-bilim-temelleri/google-research__bert/kaynak
+	url = https://github.com/google-research/bert.git
+	branch = master
+	shallow = true
+	update = none
+[submodule "google__sentencepiece"]
+	path = dallar/02-bilim-temelleri/google__sentencepiece/kaynak
+	url = https://github.com/google/sentencepiece.git
+	branch = master
+	shallow = true
+	update = none
+[submodule "karpathy__minbpe"]
+	path = dallar/02-bilim-temelleri/karpathy__minbpe/kaynak
+	url = https://github.com/karpathy/minbpe.git
+	branch = master
+	shallow = true
+	update = none
+[submodule "openai__tiktoken"]
+	path = dallar/02-bilim-temelleri/openai__tiktoken/kaynak
+	url = https://github.com/openai/tiktoken.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "kojima-takeshi188__zero_shot_cot"]
+	path = dallar/02-bilim-temelleri/kojima-takeshi188__zero_shot_cot/kaynak
+	url = https://github.com/kojima-takeshi188/zero_shot_cot.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "princeton-nlp__tree-of-thought-llm"]
+	path = dallar/02-bilim-temelleri/princeton-nlp__tree-of-thought-llm/kaynak
+	url = https://github.com/princeton-nlp/tree-of-thought-llm.git
+	branch = master
+	shallow = true
+	update = none
+[submodule "ysymyth__ReAct"]
+	path = dallar/02-bilim-temelleri/ysymyth__ReAct/kaynak
+	url = https://github.com/ysymyth/ReAct.git
+	branch = master
+	shallow = true
+	update = none
+[submodule "nelson-liu__lost-in-the-middle"]
+	path = dallar/02-bilim-temelleri/nelson-liu__lost-in-the-middle/kaynak
+	url = https://github.com/nelson-liu/lost-in-the-middle.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "facebookresearch__MobileLLM"]
+	path = dallar/02-bilim-temelleri/facebookresearch__MobileLLM/kaynak
+	url = https://github.com/facebookresearch/MobileLLM.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "microsoft__LoRA"]
+	path = dallar/02-bilim-temelleri/microsoft__LoRA/kaynak
+	url = https://github.com/microsoft/LoRA.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "artidoro__qlora"]
+	path = dallar/02-bilim-temelleri/artidoro__qlora/kaynak
+	url = https://github.com/artidoro/qlora.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "microsoft__unilm"]
+	path = dallar/02-bilim-temelleri/microsoft__unilm/kaynak
+	url = https://github.com/microsoft/unilm.git
+	branch = master
+	shallow = true
+	update = none
+[submodule "labmlai__annotated_deep_learning_paper_implementations"]
+	path = dallar/02-bilim-temelleri/labmlai__annotated_deep_learning_paper_implementations/kaynak
+	url = https://github.com/labmlai/annotated_deep_learning_paper_implementations.git
+	branch = master
+	shallow = true
+	update = none
+[submodule "Physical-Intelligence__openpi"]
+	path = dallar/02-bilim-temelleri/Physical-Intelligence__openpi/kaynak
+	url = https://github.com/Physical-Intelligence/openpi.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "pytorch__pytorch"]
+	path = dallar/02-bilim-temelleri/pytorch__pytorch/kaynak
+	url = https://github.com/pytorch/pytorch.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "tensorflow__tensorflow"]
+	path = dallar/02-bilim-temelleri/tensorflow__tensorflow/kaynak
+	url = https://github.com/tensorflow/tensorflow.git
+	branch = master
+	shallow = true
+	update = none
+[submodule "keras-team__keras"]
+	path = dallar/02-bilim-temelleri/keras-team__keras/kaynak
+	url = https://github.com/keras-team/keras.git
+	branch = master
+	shallow = true
+	update = none
+[submodule "scikit-learn__scikit-learn"]
+	path = dallar/02-bilim-temelleri/scikit-learn__scikit-learn/kaynak
+	url = https://github.com/scikit-learn/scikit-learn.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "yzhao062__pyod"]
+	path = dallar/02-bilim-temelleri/yzhao062__pyod/kaynak
+	url = https://github.com/yzhao062/pyod.git
+	branch = master
+	shallow = true
+	update = none
+[submodule "obra__superpowers"]
+	path = dallar/03-yz-ile-yazilim/obra__superpowers/kaynak
+	url = https://github.com/obra/superpowers.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "affaan-m__ECC"]
+	path = dallar/03-yz-ile-yazilim/affaan-m__ECC/kaynak
+	url = https://github.com/affaan-m/ECC.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "garrytan__gstack"]
+	path = dallar/03-yz-ile-yazilim/garrytan__gstack/kaynak
+	url = https://github.com/garrytan/gstack.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "DietrichGebert__ponytail"]
+	path = dallar/03-yz-ile-yazilim/DietrichGebert__ponytail/kaynak
+	url = https://github.com/DietrichGebert/ponytail.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "multica-ai__andrej-karpathy-skills"]
+	path = dallar/03-yz-ile-yazilim/multica-ai__andrej-karpathy-skills/kaynak
+	url = https://github.com/multica-ai/andrej-karpathy-skills.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "addyosmani__agent-skills"]
+	path = dallar/03-yz-ile-yazilim/addyosmani__agent-skills/kaynak
+	url = https://github.com/addyosmani/agent-skills.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "upstash__context7"]
+	path = dallar/03-yz-ile-yazilim/upstash__context7/kaynak
+	url = https://github.com/upstash/context7.git
+	branch = master
+	shallow = true
+	update = none
+[submodule "Graphify-Labs__graphify"]
+	path = dallar/03-yz-ile-yazilim/Graphify-Labs__graphify/kaynak
+	url = https://github.com/Graphify-Labs/graphify.git
+	branch = v8
+	shallow = true
+	update = none
+[submodule "colbymchenry__codegraph"]
+	path = dallar/03-yz-ile-yazilim/colbymchenry__codegraph/kaynak
+	url = https://github.com/colbymchenry/codegraph.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "thedotmack__claude-mem"]
+	path = dallar/03-yz-ile-yazilim/thedotmack__claude-mem/kaynak
+	url = https://github.com/thedotmack/claude-mem.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "jarrodwatts__claude-hud"]
+	path = dallar/03-yz-ile-yazilim/jarrodwatts__claude-hud/kaynak
+	url = https://github.com/jarrodwatts/claude-hud.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "rtk-ai__rtk"]
+	path = dallar/03-yz-ile-yazilim/rtk-ai__rtk/kaynak
+	url = https://github.com/rtk-ai/rtk.git
+	branch = develop
+	shallow = true
+	update = none
+[submodule "headroomlabs-ai__headroom"]
+	path = dallar/03-yz-ile-yazilim/headroomlabs-ai__headroom/kaynak
+	url = https://github.com/headroomlabs-ai/headroom.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "JuliusBrussee__caveman"]
+	path = dallar/03-yz-ile-yazilim/JuliusBrussee__caveman/kaynak
+	url = https://github.com/JuliusBrussee/caveman.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "google-gemini__gemini-cli"]
+	path = dallar/03-yz-ile-yazilim/google-gemini__gemini-cli/kaynak
+	url = https://github.com/google-gemini/gemini-cli.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "codewhale-hq__Codewhale"]
+	path = dallar/03-yz-ile-yazilim/codewhale-hq__Codewhale/kaynak
+	url = https://github.com/codewhale-hq/Codewhale.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "farion1231__cc-switch"]
+	path = dallar/03-yz-ile-yazilim/farion1231__cc-switch/kaynak
+	url = https://github.com/farion1231/cc-switch.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "deepseek-ai__deepseek-harness"]
+	path = dallar/03-yz-ile-yazilim/deepseek-ai__deepseek-harness/kaynak
+	url = https://github.com/deepseek-ai/deepseek-harness.git
+	branch = master
+	shallow = true
+	update = none
+[submodule "stablyai__orca"]
+	path = dallar/03-yz-ile-yazilim/stablyai__orca/kaynak
+	url = https://github.com/stablyai/orca.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "hesreallyhim__awesome-claude-code"]
+	path = dallar/03-yz-ile-yazilim/hesreallyhim__awesome-claude-code/kaynak
+	url = https://github.com/hesreallyhim/awesome-claude-code.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "heilcheng__awesome-agent-skills"]
+	path = dallar/03-yz-ile-yazilim/heilcheng__awesome-agent-skills/kaynak
+	url = https://github.com/heilcheng/awesome-agent-skills.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "composio-community__awesome-codex-skills"]
+	path = dallar/03-yz-ile-yazilim/composio-community__awesome-codex-skills/kaynak
+	url = https://github.com/composio-community/awesome-codex-skills.git
+	branch = master
+	shallow = true
+	update = none
+[submodule "github__awesome-copilot"]
+	path = dallar/03-yz-ile-yazilim/github__awesome-copilot/kaynak
+	url = https://github.com/github/awesome-copilot.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "punkpeye__awesome-mcp-servers"]
+	path = dallar/03-yz-ile-yazilim/punkpeye__awesome-mcp-servers/kaynak
+	url = https://github.com/punkpeye/awesome-mcp-servers.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "tt-a1i__archify"]
+	path = dallar/03-yz-ile-yazilim/tt-a1i__archify/kaynak
+	url = https://github.com/tt-a1i/archify.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "alchaincyf__nuwa-skill"]
+	path = dallar/03-yz-ile-yazilim/alchaincyf__nuwa-skill/kaynak
+	url = https://github.com/alchaincyf/nuwa-skill.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "langchain-ai__langchain"]
+	path = dallar/04-ajan-otomasyon/langchain-ai__langchain/kaynak
+	url = https://github.com/langchain-ai/langchain.git
+	branch = master
+	shallow = true
+	update = none
+[submodule "langchain-ai__langgraph"]
+	path = dallar/04-ajan-otomasyon/langchain-ai__langgraph/kaynak
+	url = https://github.com/langchain-ai/langgraph.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "Significant-Gravitas__AutoGPT"]
+	path = dallar/04-ajan-otomasyon/Significant-Gravitas__AutoGPT/kaynak
+	url = https://github.com/Significant-Gravitas/AutoGPT.git
+	branch = master
+	shallow = true
+	update = none
+[submodule "NousResearch__hermes-agent"]
+	path = dallar/04-ajan-otomasyon/NousResearch__hermes-agent/kaynak
+	url = https://github.com/NousResearch/hermes-agent.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "n8n-io__n8n"]
+	path = dallar/04-ajan-otomasyon/n8n-io__n8n/kaynak
+	url = https://github.com/n8n-io/n8n.git
+	branch = master
+	shallow = true
+	update = none
+[submodule "langgenius__dify"]
+	path = dallar/04-ajan-otomasyon/langgenius__dify/kaynak
+	url = https://github.com/langgenius/dify.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "langflow-ai__langflow"]
+	path = dallar/04-ajan-otomasyon/langflow-ai__langflow/kaynak
+	url = https://github.com/langflow-ai/langflow.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "browser-use__browser-use"]
+	path = dallar/04-ajan-otomasyon/browser-use__browser-use/kaynak
+	url = https://github.com/browser-use/browser-use.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "bytedance__UI-TARS-desktop"]
+	path = dallar/04-ajan-otomasyon/bytedance__UI-TARS-desktop/kaynak
+	url = https://github.com/bytedance/UI-TARS-desktop.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "paperclipai__paperclip"]
+	path = dallar/04-ajan-otomasyon/paperclipai__paperclip/kaynak
+	url = https://github.com/paperclipai/paperclip.git
+	branch = master
+	shallow = true
+	update = none
+[submodule "HKUDS__nanobot"]
+	path = dallar/04-ajan-otomasyon/HKUDS__nanobot/kaynak
+	url = https://github.com/HKUDS/nanobot.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "open-multi-agent__open-multi-agent"]
+	path = dallar/04-ajan-otomasyon/open-multi-agent__open-multi-agent/kaynak
+	url = https://github.com/open-multi-agent/open-multi-agent.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "Q00__ouroboros"]
+	path = dallar/04-ajan-otomasyon/Q00__ouroboros/kaynak
+	url = https://github.com/Q00/ouroboros.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "mem0ai__mem0"]
+	path = dallar/04-ajan-otomasyon/mem0ai__mem0/kaynak
+	url = https://github.com/mem0ai/mem0.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "TauricResearch__TradingAgents"]
+	path = dallar/04-ajan-otomasyon/TauricResearch__TradingAgents/kaynak
+	url = https://github.com/TauricResearch/TradingAgents.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "screenpipe__screenpipe"]
+	path = dallar/04-ajan-otomasyon/screenpipe__screenpipe/kaynak
+	url = https://github.com/screenpipe/screenpipe.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "kyrolabs__awesome-langchain"]
+	path = dallar/04-ajan-otomasyon/kyrolabs__awesome-langchain/kaynak
+	url = https://github.com/kyrolabs/awesome-langchain.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "ollama__ollama"]
+	path = dallar/05-llm-altyapi/ollama__ollama/kaynak
+	url = https://github.com/ollama/ollama.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "ggml-org__llama.cpp"]
+	path = dallar/05-llm-altyapi/ggml-org__llama.cpp/kaynak
+	url = https://github.com/ggml-org/llama.cpp.git
+	branch = master
+	shallow = true
+	update = none
+[submodule "mozilla-ai__llamafile"]
+	path = dallar/05-llm-altyapi/mozilla-ai__llamafile/kaynak
+	url = https://github.com/mozilla-ai/llamafile.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "mudler__LocalAI"]
+	path = dallar/05-llm-altyapi/mudler__LocalAI/kaynak
+	url = https://github.com/mudler/LocalAI.git
+	branch = master
+	shallow = true
+	update = none
+[submodule "bentoml__OpenLLM"]
+	path = dallar/05-llm-altyapi/bentoml__OpenLLM/kaynak
+	url = https://github.com/bentoml/OpenLLM.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "lyogavin__airllm"]
+	path = dallar/05-llm-altyapi/lyogavin__airllm/kaynak
+	url = https://github.com/lyogavin/airllm.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "RunanywhereAI__runanywhere-sdks"]
+	path = dallar/05-llm-altyapi/RunanywhereAI__runanywhere-sdks/kaynak
+	url = https://github.com/RunanywhereAI/runanywhere-sdks.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "openvinotoolkit__openvino"]
+	path = dallar/05-llm-altyapi/openvinotoolkit__openvino/kaynak
+	url = https://github.com/openvinotoolkit/openvino.git
+	branch = master
+	shallow = true
+	update = none
+[submodule "open-webui__open-webui"]
+	path = dallar/05-llm-altyapi/open-webui__open-webui/kaynak
+	url = https://github.com/open-webui/open-webui.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "Mintplex-Labs__anything-llm"]
+	path = dallar/05-llm-altyapi/Mintplex-Labs__anything-llm/kaynak
+	url = https://github.com/Mintplex-Labs/anything-llm.git
+	branch = master
+	shallow = true
+	update = none
+[submodule "jina-ai__serve"]
+	path = dallar/05-llm-altyapi/jina-ai__serve/kaynak
+	url = https://github.com/jina-ai/serve.git
+	branch = master
+	shallow = true
+	update = none
+[submodule "huggingface__transformers"]
+	path = dallar/05-llm-altyapi/huggingface__transformers/kaynak
+	url = https://github.com/huggingface/transformers.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "mistralai__mistral-inference"]
+	path = dallar/05-llm-altyapi/mistralai__mistral-inference/kaynak
+	url = https://github.com/mistralai/mistral-inference.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "unslothai__unsloth"]
+	path = dallar/05-llm-altyapi/unslothai__unsloth/kaynak
+	url = https://github.com/unslothai/unsloth.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "hiyouga__LlamaFactory"]
+	path = dallar/05-llm-altyapi/hiyouga__LlamaFactory/kaynak
+	url = https://github.com/hiyouga/LlamaFactory.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "huggingface__peft"]
+	path = dallar/05-llm-altyapi/huggingface__peft/kaynak
+	url = https://github.com/huggingface/peft.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "axolotl-ai-cloud__axolotl"]
+	path = dallar/05-llm-altyapi/axolotl-ai-cloud__axolotl/kaynak
+	url = https://github.com/axolotl-ai-cloud/axolotl.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "modelscope__ms-swift"]
+	path = dallar/05-llm-altyapi/modelscope__ms-swift/kaynak
+	url = https://github.com/modelscope/ms-swift.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "oumi-ai__oumi"]
+	path = dallar/05-llm-altyapi/oumi-ai__oumi/kaynak
+	url = https://github.com/oumi-ai/oumi.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "h2oai__h2o-llmstudio"]
+	path = dallar/05-llm-altyapi/h2oai__h2o-llmstudio/kaynak
+	url = https://github.com/h2oai/h2o-llmstudio.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "ludwig-ai__ludwig"]
+	path = dallar/05-llm-altyapi/ludwig-ai__ludwig/kaynak
+	url = https://github.com/ludwig-ai/ludwig.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "MakazhanAlpamys__Soup"]
+	path = dallar/05-llm-altyapi/MakazhanAlpamys__Soup/kaynak
+	url = https://github.com/MakazhanAlpamys/Soup.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "ConardLi__easy-dataset"]
+	path = dallar/05-llm-altyapi/ConardLi__easy-dataset/kaynak
+	url = https://github.com/ConardLi/easy-dataset.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "Kiln-AI__Kiln"]
+	path = dallar/05-llm-altyapi/Kiln-AI__Kiln/kaynak
+	url = https://github.com/Kiln-AI/Kiln.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "lm-sys__RouteLLM"]
+	path = dallar/05-llm-altyapi/lm-sys__RouteLLM/kaynak
+	url = https://github.com/lm-sys/RouteLLM.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "langfuse__langfuse"]
+	path = dallar/05-llm-altyapi/langfuse__langfuse/kaynak
+	url = https://github.com/langfuse/langfuse.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "comet-ml__opik"]
+	path = dallar/05-llm-altyapi/comet-ml__opik/kaynak
+	url = https://github.com/comet-ml/opik.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "Arize-ai__phoenix"]
+	path = dallar/05-llm-altyapi/Arize-ai__phoenix/kaynak
+	url = https://github.com/Arize-ai/phoenix.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "Helicone__helicone"]
+	path = dallar/05-llm-altyapi/Helicone__helicone/kaynak
+	url = https://github.com/Helicone/helicone.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "mlflow__mlflow"]
+	path = dallar/05-llm-altyapi/mlflow__mlflow/kaynak
+	url = https://github.com/mlflow/mlflow.git
+	branch = master
+	shallow = true
+	update = none
+[submodule "maziyarpanahi__openmed"]
+	path = dallar/05-llm-altyapi/maziyarpanahi__openmed/kaynak
+	url = https://github.com/maziyarpanahi/openmed.git
+	branch = master
+	shallow = true
+	update = none
+[submodule "tashfeenahmed__freellmapi"]
+	path = dallar/05-llm-altyapi/tashfeenahmed__freellmapi/kaynak
+	url = https://github.com/tashfeenahmed/freellmapi.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "mnfst__awesome-free-llm-apis"]
+	path = dallar/05-llm-altyapi/mnfst__awesome-free-llm-apis/kaynak
+	url = https://github.com/mnfst/awesome-free-llm-apis.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "firecrawl__firecrawl"]
+	path = dallar/06-rag-veri/firecrawl__firecrawl/kaynak
+	url = https://github.com/firecrawl/firecrawl.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "scrapy__scrapy"]
+	path = dallar/06-rag-veri/scrapy__scrapy/kaynak
+	url = https://github.com/scrapy/scrapy.git
+	branch = master
+	shallow = true
+	update = none
+[submodule "D4Vinci__Scrapling"]
+	path = dallar/06-rag-veri/D4Vinci__Scrapling/kaynak
+	url = https://github.com/D4Vinci/Scrapling.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "unclecode__crawl4ai"]
+	path = dallar/06-rag-veri/unclecode__crawl4ai/kaynak
+	url = https://github.com/unclecode/crawl4ai.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "Panniantong__Agent-Reach"]
+	path = dallar/06-rag-veri/Panniantong__Agent-Reach/kaynak
+	url = https://github.com/Panniantong/Agent-Reach.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "mvanhorn__last30days-skill"]
+	path = dallar/06-rag-veri/mvanhorn__last30days-skill/kaynak
+	url = https://github.com/mvanhorn/last30days-skill.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "LearningCircuit__local-deep-research"]
+	path = dallar/06-rag-veri/LearningCircuit__local-deep-research/kaynak
+	url = https://github.com/LearningCircuit/local-deep-research.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "run-llama__llama_index"]
+	path = dallar/06-rag-veri/run-llama__llama_index/kaynak
+	url = https://github.com/run-llama/llama_index.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "infiniflow__ragflow"]
+	path = dallar/06-rag-veri/infiniflow__ragflow/kaynak
+	url = https://github.com/infiniflow/ragflow.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "Tencent__WeKnora"]
+	path = dallar/06-rag-veri/Tencent__WeKnora/kaynak
+	url = https://github.com/Tencent/WeKnora.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "StarTrail-org__PixelRAG"]
+	path = dallar/06-rag-veri/StarTrail-org__PixelRAG/kaynak
+	url = https://github.com/StarTrail-org/PixelRAG.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "MODSetter__SurfSense"]
+	path = dallar/06-rag-veri/MODSetter__SurfSense/kaynak
+	url = https://github.com/MODSetter/SurfSense.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "NirDiamant__RAG_Techniques"]
+	path = dallar/06-rag-veri/NirDiamant__RAG_Techniques/kaynak
+	url = https://github.com/NirDiamant/RAG_Techniques.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "datawhalechina__all-in-rag"]
+	path = dallar/06-rag-veri/datawhalechina__all-in-rag/kaynak
+	url = https://github.com/datawhalechina/all-in-rag.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "PaddlePaddle__PaddleOCR"]
+	path = dallar/06-rag-veri/PaddlePaddle__PaddleOCR/kaynak
+	url = https://github.com/PaddlePaddle/PaddleOCR.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "tesseract-ocr__tesseract"]
+	path = dallar/06-rag-veri/tesseract-ocr__tesseract/kaynak
+	url = https://github.com/tesseract-ocr/tesseract.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "apache__seatunnel"]
+	path = dallar/06-rag-veri/apache__seatunnel/kaynak
+	url = https://github.com/apache/seatunnel.git
+	branch = dev
+	shallow = true
+	update = none
+[submodule "openbq-org__OpenBB"]
+	path = dallar/06-rag-veri/openbq-org__OpenBB/kaynak
+	url = https://github.com/openbq-org/OpenBB.git
+	branch = develop
+	shallow = true
+	update = none
+[submodule "koala73__worldmonitor"]
+	path = dallar/06-rag-veri/koala73__worldmonitor/kaynak
+	url = https://github.com/koala73/worldmonitor.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "coreyhaines31__marketingskills"]
+	path = dallar/07-web-seo-pazarlama/coreyhaines31__marketingskills/kaynak
+	url = https://github.com/coreyhaines31/marketingskills.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "AgriciDaniel__claude-seo"]
+	path = dallar/07-web-seo-pazarlama/AgriciDaniel__claude-seo/kaynak
+	url = https://github.com/AgriciDaniel/claude-seo.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "zubair-trabzada__geo-seo-claude"]
+	path = dallar/07-web-seo-pazarlama/zubair-trabzada__geo-seo-claude/kaynak
+	url = https://github.com/zubair-trabzada/geo-seo-claude.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "blader__humanizer"]
+	path = dallar/07-web-seo-pazarlama/blader__humanizer/kaynak
+	url = https://github.com/blader/humanizer.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "AienTech__dossier"]
+	path = dallar/07-web-seo-pazarlama/AienTech__dossier/kaynak
+	url = https://github.com/AienTech/dossier.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "nextlevelbuilder__ui-ux-pro-max-skill"]
+	path = dallar/08-tasarim-medya/nextlevelbuilder__ui-ux-pro-max-skill/kaynak
+	url = https://github.com/nextlevelbuilder/ui-ux-pro-max-skill.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "Leonxlnx__taste-skill"]
+	path = dallar/08-tasarim-medya/Leonxlnx__taste-skill/kaynak
+	url = https://github.com/Leonxlnx/taste-skill.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "pbakaus__impeccable"]
+	path = dallar/08-tasarim-medya/pbakaus__impeccable/kaynak
+	url = https://github.com/pbakaus/impeccable.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "Nutlope__hallmark"]
+	path = dallar/08-tasarim-medya/Nutlope__hallmark/kaynak
+	url = https://github.com/Nutlope/hallmark.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "shadcn-ui__ui"]
+	path = dallar/08-tasarim-medya/shadcn-ui__ui/kaynak
+	url = https://github.com/shadcn-ui/ui.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "Comfy-Org__ComfyUI"]
+	path = dallar/08-tasarim-medya/Comfy-Org__ComfyUI/kaynak
+	url = https://github.com/Comfy-Org/ComfyUI.git
+	branch = master
+	shallow = true
+	update = none
+[submodule "AUTOMATIC1111__stable-diffusion-webui"]
+	path = dallar/08-tasarim-medya/AUTOMATIC1111__stable-diffusion-webui/kaynak
+	url = https://github.com/AUTOMATIC1111/stable-diffusion-webui.git
+	branch = master
+	shallow = true
+	update = none
+[submodule "huggingface__diffusers"]
+	path = dallar/08-tasarim-medya/huggingface__diffusers/kaynak
+	url = https://github.com/huggingface/diffusers.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "invoke-ai__InvokeAI"]
+	path = dallar/08-tasarim-medya/invoke-ai__InvokeAI/kaynak
+	url = https://github.com/invoke-ai/InvokeAI.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "Sanster__IOPaint"]
+	path = dallar/08-tasarim-medya/Sanster__IOPaint/kaynak
+	url = https://github.com/Sanster/IOPaint.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "LykosAI__StabilityMatrix"]
+	path = dallar/08-tasarim-medya/LykosAI__StabilityMatrix/kaynak
+	url = https://github.com/LykosAI/StabilityMatrix.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "divamgupta__diffusionbee-stable-diffusion-ui"]
+	path = dallar/08-tasarim-medya/divamgupta__diffusionbee-stable-diffusion-ui/kaynak
+	url = https://github.com/divamgupta/diffusionbee-stable-diffusion-ui.git
+	branch = master
+	shallow = true
+	update = none
+[submodule "Acly__krita-ai-diffusion"]
+	path = dallar/08-tasarim-medya/Acly__krita-ai-diffusion/kaynak
+	url = https://github.com/Acly/krita-ai-diffusion.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "camenduru__stable-diffusion-webui-colab"]
+	path = dallar/08-tasarim-medya/camenduru__stable-diffusion-webui-colab/kaynak
+	url = https://github.com/camenduru/stable-diffusion-webui-colab.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "Anil-matcha__Open-Generative-AI"]
+	path = dallar/08-tasarim-medya/Anil-matcha__Open-Generative-AI/kaynak
+	url = https://github.com/Anil-matcha/Open-Generative-AI.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "OpenMontageInc__OpenMontage"]
+	path = dallar/08-tasarim-medya/OpenMontageInc__OpenMontage/kaynak
+	url = https://github.com/OpenMontageInc/OpenMontage.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "harry0703__MoneyPrinterTurbo"]
+	path = dallar/08-tasarim-medya/harry0703__MoneyPrinterTurbo/kaynak
+	url = https://github.com/harry0703/MoneyPrinterTurbo.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "hypit-ai__hypit"]
+	path = dallar/08-tasarim-medya/hypit-ai__hypit/kaynak
+	url = https://github.com/hypit-ai/hypit.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "CompVis__stable-diffusion"]
+	path = dallar/08-tasarim-medya/CompVis__stable-diffusion/kaynak
+	url = https://github.com/CompVis/stable-diffusion.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "Stability-AI__generative-models"]
+	path = dallar/08-tasarim-medya/Stability-AI__generative-models/kaynak
+	url = https://github.com/Stability-AI/generative-models.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "lllyasviel__ControlNet"]
+	path = dallar/08-tasarim-medya/lllyasviel__ControlNet/kaynak
+	url = https://github.com/lllyasviel/ControlNet.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "rinongal__textual_inversion"]
+	path = dallar/08-tasarim-medya/rinongal__textual_inversion/kaynak
+	url = https://github.com/rinongal/textual_inversion.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "cloneofsimo__lora"]
+	path = dallar/08-tasarim-medya/cloneofsimo__lora/kaynak
+	url = https://github.com/cloneofsimo/lora.git
+	branch = master
+	shallow = true
+	update = none
+[submodule "freestylefly__awesome-gpt-image-2"]
+	path = dallar/08-tasarim-medya/freestylefly__awesome-gpt-image-2/kaynak
+	url = https://github.com/freestylefly/awesome-gpt-image-2.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "hua1995116__awesome-ai-painting"]
+	path = dallar/08-tasarim-medya/hua1995116__awesome-ai-painting/kaynak
+	url = https://github.com/hua1995116/awesome-ai-painting.git
+	branch = master
+	shallow = true
+	update = none
+[submodule "Baiyuetribe__paper2gui"]
+	path = dallar/08-tasarim-medya/Baiyuetribe__paper2gui/kaynak
+	url = https://github.com/Baiyuetribe/paper2gui.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "openai__whisper"]
+	path = dallar/08-tasarim-medya/openai__whisper/kaynak
+	url = https://github.com/openai/whisper.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "QwenAudio__CosyVoice"]
+	path = dallar/08-tasarim-medya/QwenAudio__CosyVoice/kaynak
+	url = https://github.com/QwenAudio/CosyVoice.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "CorentinJ__Real-Time-Voice-Cloning"]
+	path = dallar/08-tasarim-medya/CorentinJ__Real-Time-Voice-Cloning/kaynak
+	url = https://github.com/CorentinJ/Real-Time-Voice-Cloning.git
+	branch = master
+	shallow = true
+	update = none
+[submodule "dograh-hq__dograh"]
+	path = dallar/08-tasarim-medya/dograh-hq__dograh/kaynak
+	url = https://github.com/dograh-hq/dograh.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "haotian-liu__LLaVA"]
+	path = dallar/08-tasarim-medya/haotian-liu__LLaVA/kaynak
+	url = https://github.com/haotian-liu/LLaVA.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "deepseek-ai__Janus"]
+	path = dallar/08-tasarim-medya/deepseek-ai__Janus/kaynak
+	url = https://github.com/deepseek-ai/Janus.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "mlfoundations__open_clip"]
+	path = dallar/08-tasarim-medya/mlfoundations__open_clip/kaynak
+	url = https://github.com/mlfoundations/open_clip.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "openai__CLIP"]
+	path = dallar/08-tasarim-medya/openai__CLIP/kaynak
+	url = https://github.com/openai/CLIP.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "opencv__opencv"]
+	path = dallar/08-tasarim-medya/opencv__opencv/kaynak
+	url = https://github.com/opencv/opencv.git
+	branch = 5.x
+	shallow = true
+	update = none
+[submodule "ultralytics__ultralytics"]
+	path = dallar/08-tasarim-medya/ultralytics__ultralytics/kaynak
+	url = https://github.com/ultralytics/ultralytics.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "ahujasid__mcp-for-blender"]
+	path = dallar/08-tasarim-medya/ahujasid__mcp-for-blender/kaynak
+	url = https://github.com/ahujasid/mcp-for-blender.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "rerun-io__rerun"]
+	path = dallar/08-tasarim-medya/rerun-io__rerun/kaynak
+	url = https://github.com/rerun-io/rerun.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "ruvnet__RuView"]
+	path = dallar/08-tasarim-medya/ruvnet__RuView/kaynak
+	url = https://github.com/ruvnet/RuView.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "dair-ai__Prompt-Engineering-Guide"]
+	path = dallar/09-prompt-baglam/dair-ai__Prompt-Engineering-Guide/kaynak
+	url = https://github.com/dair-ai/Prompt-Engineering-Guide.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "anthropics__prompt-eng-interactive-tutorial"]
+	path = dallar/09-prompt-baglam/anthropics__prompt-eng-interactive-tutorial/kaynak
+	url = https://github.com/anthropics/prompt-eng-interactive-tutorial.git
+	branch = master
+	shallow = true
+	update = none
+[submodule "anthropics__courses"]
+	path = dallar/09-prompt-baglam/anthropics__courses/kaynak
+	url = https://github.com/anthropics/courses.git
+	branch = master
+	shallow = true
+	update = none
+[submodule "anthropics__claude-cookbooks"]
+	path = dallar/09-prompt-baglam/anthropics__claude-cookbooks/kaynak
+	url = https://github.com/anthropics/claude-cookbooks.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "openai__openai-cookbook"]
+	path = dallar/09-prompt-baglam/openai__openai-cookbook/kaynak
+	url = https://github.com/openai/openai-cookbook.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "google-gemini__cookbook"]
+	path = dallar/09-prompt-baglam/google-gemini__cookbook/kaynak
+	url = https://github.com/google-gemini/cookbook.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "microsoft__promptbase"]
+	path = dallar/09-prompt-baglam/microsoft__promptbase/kaynak
+	url = https://github.com/microsoft/promptbase.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "f__prompts.chat"]
+	path = dallar/09-prompt-baglam/f__prompts.chat/kaynak
+	url = https://github.com/f/prompts.chat.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "ai-boost__awesome-prompts"]
+	path = dallar/09-prompt-baglam/ai-boost__awesome-prompts/kaynak
+	url = https://github.com/ai-boost/awesome-prompts.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "stanfordnlp__dspy"]
+	path = dallar/09-prompt-baglam/stanfordnlp__dspy/kaynak
+	url = https://github.com/stanfordnlp/dspy.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "gepa-ai__gepa"]
+	path = dallar/09-prompt-baglam/gepa-ai__gepa/kaynak
+	url = https://github.com/gepa-ai/gepa.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "linshenkx__prompt-optimizer"]
+	path = dallar/09-prompt-baglam/linshenkx__prompt-optimizer/kaynak
+	url = https://github.com/linshenkx/prompt-optimizer.git
+	branch = develop
+	shallow = true
+	update = none
+[submodule "microsoft__LLMLingua"]
+	path = dallar/09-prompt-baglam/microsoft__LLMLingua/kaynak
+	url = https://github.com/microsoft/LLMLingua.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "Imbad0202__academic-research-skills"]
+	path = dallar/09-prompt-baglam/Imbad0202__academic-research-skills/kaynak
+	url = https://github.com/Imbad0202/academic-research-skills.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "asgeirtj__system_prompts_leaks"]
+	path = dallar/09-prompt-baglam/asgeirtj__system_prompts_leaks/kaynak
+	url = https://github.com/asgeirtj/system_prompts_leaks.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "elder-plinius__CL4R1T4S"]
+	path = dallar/09-prompt-baglam/elder-plinius__CL4R1T4S/kaynak
+	url = https://github.com/elder-plinius/CL4R1T4S.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "promptfoo__promptfoo"]
+	path = dallar/10-guvenlik-degerlendirme/promptfoo__promptfoo/kaynak
+	url = https://github.com/promptfoo/promptfoo.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "confident-ai__deepeval"]
+	path = dallar/10-guvenlik-degerlendirme/confident-ai__deepeval/kaynak
+	url = https://github.com/confident-ai/deepeval.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "openai__evals"]
+	path = dallar/10-guvenlik-degerlendirme/openai__evals/kaynak
+	url = https://github.com/openai/evals.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "Giskard-AI__giskard-oss"]
+	path = dallar/10-guvenlik-degerlendirme/Giskard-AI__giskard-oss/kaynak
+	url = https://github.com/Giskard-AI/giskard-oss.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "NVIDIA__garak"]
+	path = dallar/10-guvenlik-degerlendirme/NVIDIA__garak/kaynak
+	url = https://github.com/NVIDIA/garak.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "Tencent__AI-Infra-Guard"]
+	path = dallar/10-guvenlik-degerlendirme/Tencent__AI-Infra-Guard/kaynak
+	url = https://github.com/Tencent/AI-Infra-Guard.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "usestrix__strix"]
+	path = dallar/10-guvenlik-degerlendirme/usestrix__strix/kaynak
+	url = https://github.com/usestrix/strix.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "morluto__rea"]
+	path = dallar/10-guvenlik-degerlendirme/morluto__rea/kaynak
+	url = https://github.com/morluto/rea.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "ifixai-ai__iFixAi"]
+	path = dallar/10-guvenlik-degerlendirme/ifixai-ai__iFixAi/kaynak
+	url = https://github.com/ifixai-ai/iFixAi.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "OWASP__www-project-top-10-for-large-language-model-applications"]
+	path = dallar/10-guvenlik-degerlendirme/OWASP__www-project-top-10-for-large-language-model-applications/kaynak
+	url = https://github.com/OWASP/www-project-top-10-for-large-language-model-applications.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "fr0gger__Awesome-GPT-Agents"]
+	path = dallar/10-guvenlik-degerlendirme/fr0gger__Awesome-GPT-Agents/kaynak
+	url = https://github.com/fr0gger/Awesome-GPT-Agents.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "vectara__hallucination-leaderboard"]
+	path = dallar/10-guvenlik-degerlendirme/vectara__hallucination-leaderboard/kaynak
+	url = https://github.com/vectara/hallucination-leaderboard.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "sylinrl__TruthfulQA"]
+	path = dallar/10-guvenlik-degerlendirme/sylinrl__TruthfulQA/kaynak
+	url = https://github.com/sylinrl/TruthfulQA.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "potsawee__selfcheckgpt"]
+	path = dallar/10-guvenlik-degerlendirme/potsawee__selfcheckgpt/kaynak
+	url = https://github.com/potsawee/selfcheckgpt.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "jlko__semantic_uncertainty"]
+	path = dallar/10-guvenlik-degerlendirme/jlko__semantic_uncertainty/kaynak
+	url = https://github.com/jlko/semantic_uncertainty.git
+	branch = master
+	shallow = true
+	update = none
+[submodule "RUCAIBox__POPE"]
+	path = dallar/10-guvenlik-degerlendirme/RUCAIBox__POPE/kaynak
+	url = https://github.com/RUCAIBox/POPE.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "jwkirchenbauer__lm-watermarking"]
+	path = dallar/10-guvenlik-degerlendirme/jwkirchenbauer__lm-watermarking/kaynak
+	url = https://github.com/jwkirchenbauer/lm-watermarking.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "google-deepmind__synthid-text"]
+	path = dallar/10-guvenlik-degerlendirme/google-deepmind__synthid-text/kaynak
+	url = https://github.com/google-deepmind/synthid-text.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "contentauth__c2pa-rs"]
+	path = dallar/10-guvenlik-degerlendirme/contentauth__c2pa-rs/kaynak
+	url = https://github.com/contentauth/c2pa-rs.git
+	branch = main
+	shallow = true
+	update = none
+[submodule "jeinlee1991__chinese-llm-benchmark"]
+	path = dallar/10-guvenlik-degerlendirme/jeinlee1991__chinese-llm-benchmark/kaynak
+	url = https://github.com/jeinlee1991/chinese-llm-benchmark.git
+	branch = main
+	shallow = true
+	update = none

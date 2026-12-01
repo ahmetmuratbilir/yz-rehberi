@@ -1,0 +1,14 @@
+{
+  "name": "yz-workbench",
+  "description": "yz-workbench rehberinin Claude Code eklentileri",
+  "owner": {
+    "name": "yz-workbench"
+  },
+  "plugins": [
+    {
+      "name": "yz-rehber",
+      "source": "./eklenti/yz-rehber",
+      "description": "yz-workbench rehber protokolü: işi boyutlandırır, görev kartı ve repo seçer, alt işleri ucuz modellere dağıtır, sonucu doğrular. Rehber klasörü ayrıca gerekir (YZ_WORKBENCH ya da ~/yz-workbench)."
+    }
+  ]
+}

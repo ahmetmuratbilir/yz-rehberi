@@ -1,0 +1,74 @@
+{
+  "kontrol_tarihi": "2026-11-28",
+  "aciklama": "devret.py sağlayıcıları. base_url OpenAI uyumlu uç noktadır. model boşsa 'liste' dosyasındaki (mnfst/awesome-free-llm-apis data.json) ilk model kullanılır. Kontrol tarihi: 28 Kasım 2026; 60 gün sonra yeniden doğrula. Anahtarlar burada değil, ortam değişkenlerinde durur. 'guclu' alanı model-haritasi.md §4 tablosuna otomatik yazılır.",
+  "liste": [
+    "dallar/05-llm-altyapi/mnfst__awesome-free-llm-apis/kaynak/data.json",
+    "dallar/05-llm-altyapi/mnfst__awesome-free-llm-apis/kod/data.json"
+  ],
+  "saglayicilar": {
+    "gemini": {
+      "liste_adi": "Google Gemini",
+      "base_url": "https://generativelanguage.googleapis.com/v1beta/openai",
+      "anahtar": "GEMINI_API_KEY",
+      "guclu": "Çok uzun bağlam; görsel, ses ve video girdisi",
+      "model": "",
+      "egitim": "Evet: ücretsiz katman verisi ürün geliştirmede kullanılır, insanlar okuyabilir",
+      "not": "Anahtar: aistudio.google.com. OpenAI uyumlu adres [Genel Bilgi]."
+    },
+    "openrouter": {
+      "liste_adi": "OpenRouter",
+      "base_url": "https://openrouter.ai/api/v1",
+      "anahtar": "OPENROUTER_API_KEY",
+      "guclu": "Tek anahtarla birçok ücretsiz model; günde 50 istek",
+      "model": "",
+      "egitim": "Modeli sunan sağlayıcıya bağlı; hesap gizlilik ayarından eğitim yapan sağlayıcıları kapat",
+      "not": "Yalnızca adı :free ile biten modeller ücretsiz: dakikada 20, günde 50 istek (10 kredi alındıysa 1.000)."
+    },
+    "groq": {
+      "liste_adi": "Groq",
+      "base_url": "https://api.groq.com/openai/v1",
+      "anahtar": "GROQ_API_KEY",
+      "guclu": "Çok hızlı; model başına günde 1.000 istek",
+      "model": "",
+      "egitim": "[Doğrulanamadı] Veri sayfası eğitimden söz etmiyor; ZDR ayarı tüm müşterilere açık",
+      "not": "Hızlı. Kesin kota konsoldaki Limits sayfasında."
+    },
+    "mistral": {
+      "liste_adi": "",
+      "base_url": "https://api.mistral.ai/v1",
+      "anahtar": "MISTRAL_API_KEY",
+      "guclu": "Mistral'in kendi modelleri",
+      "model": "mistral-small-latest",
+      "egitim": "Ücretsiz planda varsayılan olarak evet; Admin > Privacy menüsünden kapat",
+      "not": "Adres ve model adı [Genel Bilgi]; 'modeller mistral' ile kontrol et."
+    },
+    "cloudflare": {
+      "liste_adi": "Cloudflare Workers AI",
+      "base_url": "https://api.cloudflare.com/client/v4/accounts/{CLOUDFLARE_ACCOUNT_ID}/ai/v1",
+      "anahtar": "CLOUDFLARE_API_TOKEN",
+      "guclu": "Metin, görsel, ses ve gömme modelleri tek hesapta; günde 10.000 Neuron",
+      "model": "",
+      "egitim": "[Doğrulanamadı]",
+      "not": "CLOUDFLARE_ACCOUNT_ID ortam değişkeni de gerekir. Günde 10.000 Neuron. OpenAI uyumlu adres [Genel Bilgi]."
+    },
+    "nvidia": {
+      "liste_adi": "NVIDIA NIM",
+      "base_url": "https://integrate.api.nvidia.com/v1",
+      "anahtar": "NVIDIA_API_KEY",
+      "guclu": "100'den fazla model; gömme ve konuşma modelleri de var",
+      "model": "",
+      "egitim": "[Doğrulanamadı]",
+      "not": "Listede ücretsiz olarak geçiyor; şartları ayrıca kontrol et."
+    },
+    "ollama": {
+      "liste_adi": "",
+      "base_url": "http://localhost:11434/v1",
+      "anahtar": "",
+      "guclu": "Veri bilgisayardan çıkmaz: gizli veri için",
+      "model": "",
+      "egitim": "Hayır: veri bilgisayardan çıkmaz",
+      "not": "Önce 'ollama serve' ve 'ollama pull <model>'. Model boşsa yüklü ilk model kullanılır.",
+      "yerel": true
+    }
+  }
+}

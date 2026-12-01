@@ -1,0 +1,19 @@
+{
+  "name": "yz-rehber",
+  "displayName": "YZ Rehberi",
+  "version": "2026.11.29",
+  "description": "yz-workbench rehber protokolü: işi boyutlandırır, görev kartı ve repo seçer, alt işleri ucuz modellere dağıtır, sonucu doğrular. Rehber klasörü ayrıca gerekir (YZ_WORKBENCH ya da ~/yz-workbench).",
+  "author": {
+    "name": "yz-workbench"
+  },
+  "keywords": [
+    "rehber",
+    "gorev-dagitimi",
+    "model-secimi",
+    "turkce"
+  ],
+  "metadata": {
+    "icerik_ozeti": "44ba4895781a4e9e",
+    "kaynak": "global/ (otomatik kopya; elle düzenleme)"
+  }
+}

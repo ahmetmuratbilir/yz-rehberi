@@ -1,0 +1,10 @@
+.gecici/
+__pycache__/
+*.pyc
+*.tmp
+repolar.json.tmp
+.claude/settings.local.json
+
+# GitHub hafif surum: bu ikisi diskte kalir, git disinda (boyut ve lisans)
+dallar/*/*/kod/
+dallar/*/*/belgeler/
