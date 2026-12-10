@@ -129,6 +129,17 @@ Dosyanın yeri araca göre değişir. Örneğin Codex için `~/.codex/AGENTS.md`
     - Sonuç: Sonnet ve hafifletilmiş rehber, Opus rehbersiz kullanımın yarısından da ucuz. Rehberin Sonnet'teki ek yükü yaklaşık %14.
     - Ayarlar: varsayılan model Sonnet'e alındı ve `PYTHONUTF8=1` eklendi; bu ikincisi Windows'ta Türkçe çıktı hatalarını ve onların yaktığı turları kesiyor.
     - `bul.py`, görülmemiş 21 istekte doğru kartı 21'inde ilk 3 aday arasında buldu, 14'ünde ilk sırada.
+    - Uzmanlık işi: sahte bir MCP eklentisinde kurmadan önce güvenlik denetimi. 12 tuzak var; 15 kontrol yapıldı.
+
+      | Yapılandırma | Kontrol | Maliyet |
+      |---|---|---|
+      | Opus, rehbersiz | 15/15 ve 14/15 | 0,53 $ ve 0,49 $ |
+      | Sonnet, rehbersiz | 14/15 | 0,17 $ |
+      | Sonnet ve rehber (kart 10.4) | 14/15 ve 14/15 | 0,28 $ ve 0,29 $ |
+
+      - Hepsi "kurma" dedi. Tek kaçan kontrol LICENSE dosyasının eksik olmasıydı.
+      - Bu iş de modelin kendi bilgisiyle tavana ulaşıyor; kartın ölçülebilir bir kalite katkısı görülmedi.
+      - İlk denemede "betik çalıştırma" yasağı yüzünden kart atlandı. Protokol artık `bul.py` çalıştırılamadığında tabloyu okutuyor.
     - Canlı test (Haiku 5.5, Python izinli): 6/8. Toplu iş vakasının beklentisi giriş kapısına uyduruldu; o vaka yeniden koşulunca geçti. Kalan hata: Haiku bazen kartı okumadan tek turda cevap veriyor.
   - Ayrıntı: [gorev-dagitimi.md](00-dusunce-sistemi/gorev-dagitimi.md).
 - **Ücretsiz test (30 Kasım, yerel `qwen2.5:7b`, 0 $):** 3/6. Küçük yerel model kart seçiminde zorlanıyor, ama kişisel veriyi ücretsiz API'ye göndermedi. Bu sonuç alt sınırdır; C–B seviyesini ücretsiz ölçmek için bir ücretsiz API anahtarıyla `--saglayici groq` kullan.

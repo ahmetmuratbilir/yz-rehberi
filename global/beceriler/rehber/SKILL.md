@@ -30,7 +30,7 @@ Boy: **S** tek adım, yol belli; plan yazma. **M** 2–10 belli adım; planı te
 ## 2. Kartı bul
 
 1. Kabuk varsa ilk araç çağrın şudur: `python -I <kök>/araclar/bul.py "<kullanıcının isteği>"`. Çıktı, 3 aday kartın tam metnidir; aralarından anlamca en uygun olanı seç, ilk sıradaki her zaman doğru değildir. Kartı ayrıca okumana gerek yoktur.
-2. `bul.py` çalışmazsa (kabuk yok, izin verilmedi ya da hata verdi) ya da çıktı `DÜŞÜK` diyorsa `00-dusunce-sistemi/yonlendirme.md` tablosunu aç, istekle anlamca eşleştir ve kartı `dallar/` altındaki `GOREVLER.md` dosyalarında kimliğiyle ara (ör. `id="k07-1"`, yaklaşık 20 satır).
+2. `bul.py`'yi çalıştıramıyorsan ya da çalıştırmaman gerekiyorsa (kabuk yok, izin yok, hata, kullanıcının komut yasağı) ya da çıktı `DÜŞÜK` diyorsa `00-dusunce-sistemi/yonlendirme.md` tablosunu aç; bu yalnızca okumadır, kartı atlamak için gerekçe değildir. Tabloyu istekle anlamca eşleştir ve kartı `dallar/` altındaki `GOREVLER.md` dosyalarında kimliğiyle ara (ör. `id="k07-1"`, yaklaşık 20 satır).
 3. Planda en fazla 2 kart kullan. Kart 05.3'ü (ücretsiz API'ye toplu devir) yalnızca 100'den fazla öğede kullan.
 4. Hiçbir aday uymuyorsa ayrıntı dosyasının "1. Kart bulunamazsa" bölümünü aç.
 
