@@ -14,7 +14,7 @@
 
 ## Ortama göre roller
 
-Beyin önce elindeki araçlara bakar (protokol §0) ve rolleri buna göre doldurur:
+Beyin önce elindeki araçlara bakar ([protokol-ayrinti.md §2](protokol-ayrinti.md#dagitim)) ve rolleri buna göre doldurur:
 
 | Ortam | Okuyucu | Ücretsiz API | Yerel |
 |---|---|---|---|
@@ -30,7 +30,7 @@ Bu kararı Beyin verir. Önce dört soru:
 1. **Veri gizli mi?** Kişisel veri, müşteri verisi, parola ya da sözleşme varsa yalnızca Beyin ya da Yerel kullanılır.
 2. **İş tekrarlı mı ve kuralı tek cümleyle yazılabiliyor mu?** Yazılamıyorsa işi Beyin yapar.
 3. **Sonuç ucuza kontrol edilebilir mi?** Örneklemle kontrol edilemiyorsa işi Beyin yapar.
-4. **Hacim büyük mü?** 20'den fazla öğe varsa ya da çıktı ana bağlamı dolduracaksa, işi Ücretsiz API'ye ya da Okuyucu'ya ver.
+4. **Hacim büyük mü?** 100'den fazla basit öğe varsa işi Ücretsiz API'ye, çıktı ana bağlamı dolduracaksa Okuyucu'ya ver. Daha az öğede pilot ve kontrol, devrin kazandırdığından fazlasını harcar.
 
 Dördüne de uygun cevap çıkmıyorsa devretme. Devretmenin kendisi de zaman alır.
 

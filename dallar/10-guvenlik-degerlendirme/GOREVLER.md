@@ -75,7 +75,7 @@ Her kart bir işi baştan sona anlatır; YZ yalnızca eşleşen kartı okur. Rol
 <a id="k10-5"></a>
 ## 10.5 · Metindeki kişisel verileri ayıklamak (anonimleştirme)
 
-- **Tetikleyiciler:** kişisel veriyi temizle, anonimleştir, kvkk, isimleri gizle, kişisel bilgileri maskele, pii
+- **Tetikleyiciler:** kişisel veriyi temizle, anonimleştir, kvkk, isimleri gizle, kişisel bilgileri maskele, kişisel veri, maskele, pii
 - **Boy:** M
 - **Girdi:** Kişisel veri içeren metin ya da tablo.
 - **Görev dağılımı:**

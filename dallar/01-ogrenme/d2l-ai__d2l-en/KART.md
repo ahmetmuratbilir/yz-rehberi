@@ -2,7 +2,7 @@
 
 > Interactive deep learning book with multi-framework code, math, and discussions. Adopted at 500 universities from 70 countries including Stanford, MIT, Harvard, and Cambridge.
 
-**Durum: Eskimiş** · yaklaşık 27 aydır güncellenmiyor · son güncelleme 2024-08-18 · lisans NOASSERTION · [seçim kuralı](../../../00-dusunce-sistemi/guven-ve-risk.md#durum)
+**Durum: Eskimiş** · yaklaşık 28 aydır güncellenmiyor · son güncelleme 2024-08-18 · lisans NOASSERTION · [seçim kuralı](../../../00-dusunce-sistemi/guven-ve-risk.md#durum)
 
 | Alan | Değer |
 |---|---|

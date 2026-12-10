@@ -8,6 +8,7 @@ Anahtarlar ortam değişkenlerinde durur; bu betik anahtarı hiçbir yere yazmaz
 Kullanım (repo kökünden):
   python -I araclar/devret.py liste
   python -I araclar/devret.py modeller gemini
+  python -I araclar/devret.py gonder --gorev "Bu metni 3 maddede özetle" --girdi metin.txt   (sağlayıcıyı kendisi seçer)
   python -I araclar/devret.py gonder --saglayici gemini --gorev "Bu metni 3 maddede özetle" --girdi metin.txt
   python -I araclar/devret.py gonder --saglayici openrouter --gorev "Her satıra yalnızca niyet etiketi yaz: bilgi, ticari, yerel" \
       --girdi kelimeler.txt --satir --grup 20 --bekle 4 --cikti etiketler.jsonl
@@ -126,6 +127,36 @@ def gizli_tara(metin):
     return [ad for ad, desen in GIZLI if desen.search(metin)]
 
 
+# otomatik seçimde sıra: hızlı ve cömert kotalı olan önce
+OTOMATIK_SIRA = ['groq', 'gemini', 'openrouter', 'mistral', 'cloudflare', 'nvidia']
+ANAHTARSIZ = 3  # çıkış kodu: kullanılabilir sağlayıcı yok; işi ana model yapar
+
+
+def yerel_acik(s):
+    try:
+        with urllib.request.urlopen(s['base_url'].rstrip('/') + '/models', timeout=2) as y:
+            return bool(json.loads(y.read().decode('utf-8')).get('data'))
+    except Exception:
+        return False
+
+
+def otomatik_sec(sag, gizli):
+    """Anahtarı tanımlı ilk ücretsiz sağlayıcıyı, gizli veride ya da anahtar yoksa açık yerel modeli seçer."""
+    if not gizli:
+        for ad in OTOMATIK_SIRA + [a for a in sag if a not in OTOMATIK_SIRA]:
+            s = sag.get(ad)
+            if s and not s.get('yerel') and os.environ.get(s.get('anahtar') or '') and \
+                    all(os.environ.get(d) for d in re.findall(r'\{([A-Z_]+)\}', s['base_url'])):
+                return ad, s
+    for ad, s in sag.items():
+        if s.get('yerel') and yerel_acik(s):
+            return ad, s
+    neden = 'girdide gizli olabilecek veri var ve açık yerel model yok' if gizli else 'ücretsiz API anahtarı tanımlı değil ve açık yerel model yok'
+    print(f'YOK: {neden}. İşi kendin yap. Ücretsiz anahtar almak için: Groq (console.groq.com/keys), '
+          'sonra PowerShell: setx GROQ_API_KEY "<anahtar>" ve yeni bir terminal.', file=sys.stderr)
+    sys.exit(ANAHTARSIZ)
+
+
 def cevap_al(url, k, model, gorev, metin, max_token):
     govde = {'model': model, 'max_tokens': max_token,
              'messages': [{'role': 'system', 'content': SISTEM + '\n\nGÖREV: ' + gorev}, {'role': 'user', 'content': metin}]}
@@ -187,13 +218,6 @@ def komut_modeller(a):
 
 def komut_gonder(a):
     sag, liste, _ = ayarlari_oku()
-    if a.url:
-        s = {'base_url': a.url, 'anahtar': a.anahtar_degiskeni or '', 'model': '', 'yerel': a.url.startswith(('http://localhost', 'http://127.0.0.1'))}
-        ad = 'ozel'
-    elif a.saglayici in sag:
-        s, ad = sag[a.saglayici], a.saglayici
-    else:
-        hata(f"--saglayici şunlardan biri olmalı: {', '.join(sag)} (ya da --url ver)")
     if a.girdi:
         metin = open(a.girdi, encoding='utf-8').read()
     elif a.metin is not None:
@@ -204,6 +228,16 @@ def komut_gonder(a):
         hata('Girdi yok: --girdi dosya, --metin "..." ya da boru (|) ile ver.')
     if not metin.strip():
         hata('Girdi boş.')
+    if a.url:
+        s = {'base_url': a.url, 'anahtar': a.anahtar_degiskeni or '', 'model': '', 'yerel': a.url.startswith(('http://localhost', 'http://127.0.0.1'))}
+        ad = 'ozel'
+    elif a.saglayici == 'otomatik':
+        ad, s = otomatik_sec(sag, bool(gizli_tara(metin)) and not a.gizli_yok)
+        print(f'[devret] otomatik seçim: {ad}', file=sys.stderr)
+    elif a.saglayici in sag:
+        s, ad = sag[a.saglayici], a.saglayici
+    else:
+        hata(f"--saglayici şunlardan biri olmalı: otomatik, {', '.join(sag)} (ya da --url ver)")
     if not s.get('yerel'):
         bulunan = gizli_tara(metin)
         if bulunan and not a.gizli_yok:
@@ -265,7 +299,9 @@ def main():
     m.add_argument('saglayici')
     m.add_argument('--ucretsiz', action='store_true', help='yalnızca :free ile bitenler (OpenRouter)')
     g = alt.add_parser('gonder', help='işi gönder')
-    g.add_argument('--saglayici', default='gemini')
+    g.add_argument('--saglayici', default='otomatik',
+                   help='otomatik (varsayılan): anahtarı olan ilk ücretsiz API, gizli veride açık yerel model; '
+                        f'hiçbiri yoksa çıkış kodu {ANAHTARSIZ}')
     g.add_argument('--gorev', required=True, help='tek cümlelik görev ve çıktı biçimi')
     g.add_argument('--girdi', help='girdi dosyası (UTF-8)')
     g.add_argument('--metin', help='girdi metni (kısa işler için)')

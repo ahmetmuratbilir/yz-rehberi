@@ -47,6 +47,31 @@ ISTEKLER = [  # (kullanıcı isteği, beklenen kart)
     ('ürün fotoğraflarımda birbirine benzeyenleri bulmak istiyorum', '08.7'),
 ]
 
+# bul.py için: ilk ayarlandığında (11 Aralık 2026) görülmemiş istekler. Ölçüt: doğru kart ilk 3 aday içinde mi.
+BUL_ISTEKLER = [
+    ("web sitem için hangi aramalarda öne çıkmalıyım, kelime listesi çıkar", {'07.1'}),
+    ('pdf olarak taranmış faturalardaki tutarları okumam lazım', {'06.3'}),
+    ('toplantı videosunun altyazısını çıkarır mısın', {'08.3'}),
+    ('şu sözleşme taslağını ingilizceye tercüme et', {'11.2'}),
+    ('her pazartesi satış tablosundan aynı özeti çıkarıyorum, bunu otomatik yapalım', {'04.1', '04.4'}),
+    ('claude code çok pahalıya patlıyor, token tüketimini nasıl azaltırım', {'03.5'}),
+    ('1500 ürün başlığını kategorilere ayır, bedava bir model kullan', {'05.3'}),
+    ('öğrenci listesindeki isim ve tc numaralarını gizle', {'10.5'}),
+    ('rakip nakliye firmalarının sitelerini incele, ne yapıyorlar', {'07.6'}),
+    ('instagram için 15 saniyelik tanıtım videosu üret', {'08.4'}),
+    ('bu github projesini indirip kurmadan önce zararlı mı bak', {'10.4'}),
+    ('yöneticiye haftalık faaliyet sunumu hazırla, 8 slayt', {'11.5'}),
+    ('şirket içi yönetmeliklere göre soru cevaplayan bot kur', {'06.1'}),
+    ('iki laptop arasında hangisini almalıyım, fiyat performans', {'11.8'}),
+    ('makine öğrenmesine sıfırdan başlamak istiyorum, nasıl ilerlemeliyim', {'01.1'}),
+    ('landing sayfam için ürün tanıtım yazısı yaz, seo uyumlu olsun', {'07.3'}),
+    ('kodda login sonrası beyaz ekran hatası alıyorum', {'03.2'}),
+    ('bir makaledeki iddia gerçekten doğru mu, kaynak göster', {'02.1'}),
+    ('ses dosyalarından konuşmacı metnini çıkar', {'08.3'}),
+    ("müşteri yorumlarından oluşan csv'yi analiz edip grafikle", {'11.4'}),
+    ('40 müşteri yorumunu etiketle, dış ajansla paylaşılacak kopyada kişisel veriler maskelensin, yöneticiye rapor yaz', {'10.5', '11.4'}),
+]
+
 
 def kelimeler(metin):
     metin = metin.replace('İ', 'i').replace('I', 'ı').lower()
@@ -136,6 +161,16 @@ def main():
         print(f"{'GEÇTİ' if ok else 'KALDI'}  {istek}  → beklenen {beklenen}, bulunan {ilk}  ({ilk3})")
     print(f'Yönlendirme: {dogru}/{len(ISTEKLER)} istek doğru karta gitti')
     sorun += len(ISTEKLER) - dogru
+
+    ilk3 = 0
+    for istek, kabul in BUL_ISTEKLER:
+        sirali = sorted(kartlar, key=lambda k: -puan(istek, k))[:3]
+        if any(k['no'] in kabul for k in sirali) and puan(istek, sirali[0]) >= 1.0:
+            ilk3 += 1
+        else:
+            print(f"KALDI  bul.py  {istek}  → beklenen {'/'.join(sorted(kabul))}, ilk 3: {', '.join(k['no'] for k in sirali)}")
+    print(f'bul.py: {ilk3}/{len(BUL_ISTEKLER)} görülmemiş istekte doğru kart ilk 3 adayda')
+    sorun += len(BUL_ISTEKLER) - ilk3
     sys.exit(1 if sorun else 0)
 
 

@@ -603,6 +603,8 @@ def paket_yaz():
 
     protokol = re.sub(r'\A---.*?---\s*', '', oku_('global/beceriler/rehber/SKILL.md'), flags=re.S)
     protokol = re.sub(r'(?m)^# .*\n', '', protokol)
+    ayrinti = re.sub(r'(?s)\A# .*?\n(?=## )', '', oku_('00-dusunce-sistemi/protokol-ayrinti.md'))
+    protokol += '\n## Ayrıntılar (protokol-ayrinti.md)\n\n' + re.sub(r'(?m)^## ', '### ', ayrinti)
     roller = bolumler(oku_('00-dusunce-sistemi/gorev-dagitimi.md'), ['Roller', 'Ortama göre roller', 'Ucuz model bu işi görür mü?', 'API anahtarı yoksa'])
     model = bolumler(oku_('00-dusunce-sistemi/model-haritasi.md'), ['1. ', '2. ', '3. ', '4. '])
     model = re.sub(r'<!--.*?-->\n?', '', model)

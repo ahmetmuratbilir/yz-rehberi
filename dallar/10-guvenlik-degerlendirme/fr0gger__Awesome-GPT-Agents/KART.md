@@ -2,7 +2,7 @@
 
 > A curated list of GPT agents for cybersecurity
 
-**Durum: Eskimiş** · yaklaşık 28 aydır güncellenmiyor · son güncelleme 2024-07-21 · lisans Apache-2.0 · [seçim kuralı](../../../00-dusunce-sistemi/guven-ve-risk.md#durum)
+**Durum: Eskimiş** · yaklaşık 29 aydır güncellenmiyor · son güncelleme 2024-07-21 · lisans Apache-2.0 · [seçim kuralı](../../../00-dusunce-sistemi/guven-ve-risk.md#durum)
 
 | Alan | Değer |
 |---|---|

@@ -1,6 +1,6 @@
 # Yönlendirme: hangi iş, hangi görev kartı?
 
-> Otomatik üretilir (`python -I araclar/arsivle.py kartlar`, 2026-11-30). Elle düzenleme; kartları `dallar/<dal>/GOREVLER.md` içinde düzenle.
+> Otomatik üretilir (`python -I araclar/arsivle.py kartlar`, 2026-12-11). Elle düzenleme; kartları `dallar/<dal>/GOREVLER.md` içinde düzenle.
 
 **Nasıl kullanılır?**
 
@@ -108,7 +108,7 @@
 | [10.2 · LLM uygulaması için test seti kurmak](../dallar/10-guvenlik-degerlendirme/GOREVLER.md#k10-2) | M | test seti, değerlendirme, eval, kaliteyi ölç, regresyon testi, cevaplar bozuldu mu |
 | [10.3 · Prompt enjeksiyonu ve güvenlik taraması](../dallar/10-guvenlik-degerlendirme/GOREVLER.md#k10-3) | L | güvenlik testi, jailbreak, prompt injection, saldırıya dayanıklı mı, red team |
 | [10.4 · Bir aracı kurmadan önce güvenlik kontrolü](../dallar/10-guvenlik-degerlendirme/GOREVLER.md#k10-4) | S | bu repo güvenli mi, kurayım mı, skill kur, mcp kur, eklenti kur, bu araç zararlı mı |
-| [10.5 · Metindeki kişisel verileri ayıklamak (anonimleştirme)](../dallar/10-guvenlik-degerlendirme/GOREVLER.md#k10-5) | M | kişisel veriyi temizle, anonimleştir, kvkk, isimleri gizle, kişisel bilgileri maskele, pii |
+| [10.5 · Metindeki kişisel verileri ayıklamak (anonimleştirme)](../dallar/10-guvenlik-degerlendirme/GOREVLER.md#k10-5) | M | kişisel veriyi temizle, anonimleştir, kvkk, isimleri gizle, kişisel bilgileri maskele, kişisel veri, maskele, pii |
 | [10.6 · YZ ile üretilen içeriği işaretlemek ya da tespit etmek](../dallar/10-guvenlik-degerlendirme/GOREVLER.md#k10-6) | M | yapay zeka ile mi yazılmış, yapay zeka yazısı mı, yapay zeka tespiti, filigran, watermark, içerik kaynağı, c2pa, yz içeriğini işaretle |
 
 ## 11 · Günlük işler

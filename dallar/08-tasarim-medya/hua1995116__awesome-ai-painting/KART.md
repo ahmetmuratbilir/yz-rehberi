@@ -2,7 +2,7 @@
 
 > AI绘画资料合集（包含国内外可使用平台、使用教程、参数教程、部署教程、业界新闻等等） Stable diffusion、AnimateDiff、Stable Cascade 、Stable SDXL Turbo
 
-**Durum: Eskimiş** · yaklaşık 27 aydır güncellenmiyor · son güncelleme 2024-08-14 · lisans yok · [seçim kuralı](../../../00-dusunce-sistemi/guven-ve-risk.md#durum)
+**Durum: Eskimiş** · yaklaşık 28 aydır güncellenmiyor · son güncelleme 2024-08-14 · lisans yok · [seçim kuralı](../../../00-dusunce-sistemi/guven-ve-risk.md#durum)
 
 | Alan | Değer |
 |---|---|

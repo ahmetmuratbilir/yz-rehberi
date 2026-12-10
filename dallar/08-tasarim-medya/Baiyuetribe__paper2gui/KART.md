@@ -2,7 +2,7 @@
 
 > Convert AI papers to GUI，Make it easy and convenient for everyone to use artificial intelligence technology。让每个人都简单方便的使用前沿人工智能技术
 
-**Durum: Eskimiş** · yaklaşık 26 aydır güncellenmiyor · son güncelleme 2024-09-20 · lisans MIT · [seçim kuralı](../../../00-dusunce-sistemi/guven-ve-risk.md#durum)
+**Durum: Eskimiş** · yaklaşık 27 aydır güncellenmiyor · son güncelleme 2024-09-20 · lisans MIT · [seçim kuralı](../../../00-dusunce-sistemi/guven-ve-risk.md#durum)
 
 | Alan | Değer |
 |---|---|

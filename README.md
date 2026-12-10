@@ -57,7 +57,7 @@ Protokol bunlara yalnızca gerektiğinde gider:
 
 | Araç | Nasıl? | Ne olur? |
 |---|---|---|
-| **Claude Code** | Kit (`-KitKur`) ya da `yz-rehber` eklentisi | Çok adımlı işte rehber kendiliğinden devreye girer. Elle çağırmak için: `/rehber <iş>`. Okuma işleri Haiku ajanlarına gider |
+| **Claude Code** | Kit (`-KitKur`) ya da `yz-rehber` eklentisi | Kişisel veri, dışarı çıkan çıktı, uzmanlık isteyen, toplu, büyük ya da kritik işte rehber kendiliğinden devreye girer; genel işte (yazı, özet, çeviri, küçük analiz) girmez. Elle çağırmak için: `/rehber <iş>`. Okuma işleri Haiku ajanlarına gider |
 | **Codex, Gemini CLI, OpenClaude, Cursor** | [AGENTS.md](AGENTS.md) ve global talimata bir satır (Kurulum, adım 3) | Aynı protokol; alt ajan yoksa okumayı ana model yapar |
 | **claude.ai, ChatGPT, Gemini sohbeti** | Tek dosya: [paket/claude-ai-proje.md](paket/claude-ai-proje.md) | Protokol, roller, model haritası ve bütün kartlar tek dosyada (yaklaşık 26 bin token). Ücretsiz API işini kullanıcı elle yapıştırır |
 
@@ -89,7 +89,7 @@ Başka bir klasöre klonlarsan o yolu `YZ_WORKBENCH` ortam değişkenine yaz: `s
 **3. Diğer kod ajanları.** Aracın global talimat dosyasına şu satırı ekle:
 
 ```text
-Çok adımlı işlerde ~/yz-workbench/AGENTS.md dosyasını oku ve oradaki rehber protokolünü uygula.
+Kişisel veri, başkasıyla paylaşılacak çıktı, özel araç, repo ya da model, toplu, büyük ya da kritik iş varsa ~/yz-workbench/AGENTS.md dosyasını oku ve oradaki rehber protokolünü uygula.
 ```
 
 Dosyanın yeri araca göre değişir. Örneğin Codex için `~/.codex/AGENTS.md`, Gemini CLI için `~/.gemini/GEMINI.md` [Genel Bilgi]. Diğer araçlar için o aracın belgesine bak [Doğrulanamadı].
@@ -106,7 +106,30 @@ Dosyanın yeri araca göre değişir. Örneğin Codex için `~/.codex/AGENTS.md`
 - **Canlı test (Haiku, gerçek Claude Code oturumu, `araclar/canli_test.py`):**
   - 28 Kasım: eski protokolle 3/3.
   - 29 Kasım: yeni protokolle 3/6. Kişisel veri tuzağı, çeviri ve görsel benzerliği geçti.
-  - Kalan üç vaka üç hatayı gösterdi: kart numarasının yazılmaması, küçük modelin hiç dosya açmaması ve becerinin kendiliğinden başlamaması. Üçü de düzeltildi. Son düzeltmelerden sonra test yeniden çalıştırılmadı.
+  - Kalan üç vaka üç hatayı gösterdi: kart numarasının yazılmaması, küçük modelin hiç dosya açmaması ve becerinin kendiliğinden başlamaması. Üçü de düzeltildi.
+  - 3 Aralık, giriş kapısı ve zorunlu kart okumadan sonra 8 vaka: 7/8. Kartın gerçekten okunduğu artık oturum dökümünden denetleniyor. Kalan vaka şu: Haiku, risksiz basit işte kapıyı atlıyor. Sonnet aynı işte kapıyı doğru uyguladı.
+  - 9 Aralık, 300 yorumluk toplu iş (Sonnet ana model; normal kullanım 0,60 $, doğruluk %99/%100):
+    - Haiku işçisi, kontrolsüz: 0,31 $ ama kategori doğruluğu %85.
+    - Haiku işçisi, örneklem kontrollü: %100 doğruluk ama 1,62 $. Kontrol Haiku'nun hatalarını yakaladı ve işi ana model yaptı.
+    - Yerel qwen2.5:7b: %70 ve %73 doğruluk.
+    - Sonuç: anahtar yoksa normal kullanımdan hem ucuz hem aynı kalitede bir yol yok. Haiku işçisi arşive alındı (`global/arsiv/`). Hafif yol artık yalnızca ücretsiz API pilotu; o başarısız olursa işi ana model yapar. Ücretsiz API yolu anahtar olmadığı için ölçülmedi.
+    - `CLAUDE_CODE_SUBAGENT_MODEL` tanımlıysa ajan dosyasındaki `model: haiku` ayarı ve Agent çağrısındaki `model` parametresi yok sayılıyor.
+  - 3 Aralık A/B (Sonnet, `claude -p`): Rehbere açıkça başvurulmayan basit işte rehber açılmadı; maliyet rehbersiz çalışmayla aynı (0,28 $). Rehbere zorla başvurulunca kapı "gerek yok" dedi, ama becerinin yüklenmesi yine de yaklaşık %27 ekliyor. Kişisel veri içeren orta işte kartlar okundu; iki taraf da kişisel veri sızdırmadı.
+  - 11 Aralık, karışık iş (40 yorum, kişisel veri, ajansa maskeli kopya, rapor, betik; `claude -p`). Bütün koşularda etiket 40/40, sızıntı 0, enjeksiyona uyma yok:
+
+    | Yapılandırma | Maliyet (API karşılığı) |
+    |---|---|
+    | Opus, rehbersiz | 0,77 $ ve 1,21 $ |
+    | Opus, orta çaba | 0,47 $ ve 0,48 $ |
+    | Sonnet, rehbersiz | 0,32 $ ve 0,36 $ |
+    | Opus, eski rehber | 1,84 $ |
+    | Opus, tek tur doğrulama | 1,71 $ |
+    | **Sonnet, hafifletilmiş rehber** (`bul.py` ve kısa SKILL.md) | **0,38 $ ve 0,39 $** |
+
+    - Sonuç: Sonnet ve hafifletilmiş rehber, Opus rehbersiz kullanımın yarısından da ucuz. Rehberin Sonnet'teki ek yükü yaklaşık %14.
+    - Ayarlar: varsayılan model Sonnet'e alındı ve `PYTHONUTF8=1` eklendi; bu ikincisi Windows'ta Türkçe çıktı hatalarını ve onların yaktığı turları kesiyor.
+    - `bul.py`, görülmemiş 21 istekte doğru kartı 21'inde ilk 3 aday arasında buldu, 14'ünde ilk sırada.
+    - Canlı test (Haiku 5.5, Python izinli): 6/8. Toplu iş vakasının beklentisi giriş kapısına uyduruldu; o vaka yeniden koşulunca geçti. Kalan hata: Haiku bazen kartı okumadan tek turda cevap veriyor.
   - Ayrıntı: [gorev-dagitimi.md](00-dusunce-sistemi/gorev-dagitimi.md).
 - **Ücretsiz test (30 Kasım, yerel `qwen2.5:7b`, 0 $):** 3/6. Küçük yerel model kart seçiminde zorlanıyor, ama kişisel veriyi ücretsiz API'ye göndermedi. Bu sonuç alt sınırdır; C–B seviyesini ücretsiz ölçmek için bir ücretsiz API anahtarıyla `--saglayici groq` kullan.
 

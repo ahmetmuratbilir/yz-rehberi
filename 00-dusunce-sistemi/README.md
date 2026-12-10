@@ -6,7 +6,8 @@ Bu klasör repo ağacının tepesidir. Bir iş geldiğinde üç soruyu burada ce
 - Hangi kaynağa ne kadar güveneceğim?
 
 Aynı klasördeki dosyalar ayrıntıyı verir:
-- [yonlendirme.md](yonlendirme.md): bir istek hangi görev kartına gider? Bütün kartların tetikleyici kelimeleri. Otomatik üretilir.
+- [yonlendirme.md](yonlendirme.md): bir istek hangi görev kartına gider? Bütün kartların tetikleyici kelimeleri. Otomatik üretilir. Kabuk varsa aynı eşleştirmeyi `araclar/bul.py` tablosuz yapar.
+- [protokol-ayrinti.md](protokol-ayrinti.md): rehber protokolünün yalnızca gerektiğinde açılan bölümleri (kart bulunamazsa, görev dağıtımı ve devir, repo seçimi ve edinme merdiveni).
 - [gorev-dagitimi.md](gorev-dagitimi.md): Beyin, Okuyucu, Ücretsiz API, Yerel ve Sen rolleri; ortama göre roller; ucuz modelin işi görüp görmeyeceği (pilot); `devret.py` ve devir paketi.
 - [model-haritasi.md](model-haritasi.md): model türleri (üretici, kodlayıcı, gömme, görsel, ses), A–D seviyeleri, hangi işe hangi tür ve seviye, ücretsiz sağlayıcılar, güncel sıralama kaynakları.
 - [gorev-boyutlandirma.md](gorev-boyutlandirma.md): işi boyutlandırma, model ve effort seçimi, alt ajan kuralı, önbellek isabeti ve ölçümü.
