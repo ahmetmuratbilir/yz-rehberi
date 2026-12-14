@@ -149,6 +149,8 @@ def istek(url, k, govde=None, zaman=180):
             metin = e.read().decode('utf-8', 'replace')[:400]
             if e.code == 429:
                 GORULEN_429[0] += 1
+            if e.code == 413 and GECIS:  # istek bu sağlayıcı için çok büyük; yeniden denemek işe yaramaz, sıradakine geç
+                raise GeciciHata('HTTP 413: istek çok büyük')
             if e.code in (429, 500, 502, 503, 504) and GECIS and deneme >= 1:
                 raise GeciciHata(f'HTTP {e.code}')
             if e.code in (429, 500, 502, 503, 504) and deneme < 3:
