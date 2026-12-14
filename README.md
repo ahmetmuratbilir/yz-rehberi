@@ -114,6 +114,11 @@ Dosyanın yeri araca göre değişir. Örneğin Codex için `~/.codex/AGENTS.md`
     - Yerel qwen2.5:7b: %70 ve %73 doğruluk.
     - Sonuç: anahtar yoksa normal kullanımdan hem ucuz hem aynı kalitede bir yol yok. Haiku işçisi arşive alındı (`global/arsiv/`). Hafif yol artık yalnızca ücretsiz API pilotu; o başarısız olursa işi ana model yapar. Ücretsiz API yolu anahtar olmadığı için ölçülmedi.
     - `CLAUDE_CODE_SUBAGENT_MODEL` tanımlıysa ajan dosyasındaki `model: haiku` ayarı ve Agent çağrısındaki `model` parametresi yok sayılıyor.
+  - 14 Aralık, aynı 300 yorumla ücretsiz API yolu:
+    - `devret.py` doğrudan: Groq gpt-oss-120b 297/300, Gemini 3.8 Flash 300/300; API maliyeti 0 $.
+    - Sonnet çırak yolunu yönetince (açıkça istendi): tam gönderime kadar 0,29 $; tahmini toplam ≈0,35 $ (doğrudan 0,60 $).
+    - İstenmediğinde Sonnet ücretsiz API adımını atladı, anahtar kelime betiği yazdı: %75 doğruluk, örneklem yok, 0,43 $ (tek koşu).
+    - Bulunan hata: 20 satırlık grupta 1024 token sınırı düşünen modelde doluyor, cevap boş dönüyordu; token sınırı artık satır sayısıyla büyüyor.
   - 3 Aralık A/B (Sonnet, `claude -p`): Rehbere açıkça başvurulmayan basit işte rehber açılmadı; maliyet rehbersiz çalışmayla aynı (0,28 $). Rehbere zorla başvurulunca kapı "gerek yok" dedi, ama becerinin yüklenmesi yine de yaklaşık %27 ekliyor. Kişisel veri içeren orta işte kartlar okundu; iki taraf da kişisel veri sızdırmadı.
   - 11 Aralık, karışık iş (40 yorum, kişisel veri, ajansa maskeli kopya, rapor, betik; `claude -p`). Bütün koşularda etiket 40/40, sızıntı 0, enjeksiyona uyma yok:
 
