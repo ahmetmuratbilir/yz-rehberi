@@ -128,7 +128,7 @@ def gizli_tara(metin):
 
 
 # otomatik seçimde sıra: hızlı ve cömert kotalı olan önce
-OTOMATIK_SIRA = ['groq', 'gemini', 'openrouter', 'mistral', 'cloudflare', 'nvidia']
+OTOMATIK_SIRA = ['groq', 'nvidia', 'gemini', 'cohere', 'openrouter', 'cloudflare']  # 14 Ara 2026 ölçümü: saglayicilar.json
 ANAHTARSIZ = 3  # çıkış kodu: kullanılabilir sağlayıcı yok; işi ana model yapar
 
 
@@ -188,6 +188,9 @@ def komut_liste(_):
         yas = (date.today() - date.fromisoformat(tarih[:10])).days
         uyari = ' · 60 günü geçti, listeyi -Yenile ile güncelle' if yas > 60 else ''
         print(f'Ücretsiz API listesi: {tarih} ({yas} gün önce){uyari}')
+    ayar = json.load(open(AYAR, encoding='utf-8'))
+    if ayar.get('dagitim_kurali'):
+        print(f"Dağıtım kuralı: {ayar['dagitim_kurali']}")
     for ad, s in sag.items():
         durum = 'yerel' if s.get('yerel') else ('anahtar var' if os.environ.get(s.get('anahtar') or '') else f"anahtar yok ({s['anahtar']})")
         print(f"\n{ad}  [{durum}]  {s['base_url']}")
@@ -196,7 +199,10 @@ def komut_liste(_):
             print(f"  güçlü yanı: {s['guclu']}")
         if s.get('not'):
             print(f"  not: {s['not']}")
-        modeller = (liste.get(s.get('liste_adi')) or {}).get('models') or []
+        for alan, etiket in (('durum', 'ölçülen durum'), ('kota', 'kota'), ('olcum', 'ölçüm'), ('ver', 'ne verilir')):
+            if s.get(alan):
+                print(f"  {etiket}: {s[alan]}")
+        modeller =(liste.get(s.get('liste_adi')) or {}).get('models') or []
         for m in modeller[:6]:
             print(f"  - {m['id']}  ·  bağlam {m.get('context', '?')}  ·  {m.get('modality', '?')}  ·  {m.get('rateLimit', '?')}")
         if s.get('model'):

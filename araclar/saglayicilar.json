@@ -13,7 +13,11 @@
       "guclu": "Çok uzun bağlam; görsel, ses ve video girdisi",
       "model": "",
       "egitim": "Evet: ücretsiz katman verisi ürün geliştirmede kullanılır, insanlar okuyabilir",
-      "not": "Anahtar: aistudio.google.com. OpenAI uyumlu adres [Genel Bilgi]."
+      "not": "Anahtar: aistudio.google.com. OpenAI uyumlu adres [Genel Bilgi].",
+      "durum": "çalışıyor, yavaş",
+      "kota": "yanıtta kota başlığı yok; yoğunlukta 503 veriyor",
+      "olcum": "5 yorumluk duygu testi: 5/5 (2 koşu), 35–160 sn; gemini-3.8-flash düşünme token harcar, max_tokens en az 3.000 olmalı; 70 model",
+      "ver": "UZUN ve ÇOKLU ORTAM: uzun PDF ya da ders notu özeti, görsel, ses, video, çok uzun bağlam. Hız gereken işte verme. Ücretsiz katman verisi eğitimde kullanılır."
     },
     "openrouter": {
       "liste_adi": "OpenRouter",
@@ -22,7 +26,11 @@
       "guclu": "Tek anahtarla birçok ücretsiz model; günde 50 istek",
       "model": "",
       "egitim": "Modeli sunan sağlayıcıya bağlı; hesap gizlilik ayarından eğitim yapan sağlayıcıları kapat",
-      "not": "Yalnızca adı :free ile biten modeller ücretsiz: dakikada 20, günde 50 istek (10 kredi alındıysa 1.000)."
+      "not": "Yalnızca adı :free ile biten modeller ücretsiz: dakikada 20, günde 50 istek (10 kredi alındıysa 1.000).",
+      "durum": "anahtar çalışıyor, ücretsiz modeller kararsız",
+      "kota": "günde 50 istek (hesap: is_free_tier, limit 50)",
+      "olcum": "14 Ara 2026: gemma-4 :free modelleri 429 (üst sağlayıcı sınırı), nemotron-3.5-lightning:free boş cevap",
+      "ver": "SON YEDEK: yalnızca diğerleri hata verince, az sayıda istek."
     },
     "groq": {
       "liste_adi": "Groq",
@@ -31,7 +39,11 @@
       "guclu": "Çok hızlı; model başına günde 1.000 istek",
       "model": "",
       "egitim": "[Doğrulanamadı] Veri sayfası eğitimden söz etmiyor; ZDR ayarı tüm müşterilere açık",
-      "not": "Hızlı. Kesin kota konsoldaki Limits sayfasında."
+      "not": "Hızlı. Kesin kota konsoldaki Limits sayfasında.",
+      "durum": "çalışıyor",
+      "kota": "model başına günde 1.000 istek, dakikada 8.000 token (yanıt başlıklarından, 14 Ara 2026)",
+      "olcum": "5 yorumluk duygu testi: 5/5 ve 4/5 (2 koşu), 0,6–1,4 sn; model openai/gpt-oss-120b",
+      "ver": "İLK TERCİH: kısa ve çok sayıda basit iş: etiketleme, sınıflandırma, kısa çeviri taslağı, JSON çıkarma. Dakikada 8.000 token sınırı yüzünden uzun belge verme."
     },
     "mistral": {
       "liste_adi": "",
@@ -40,7 +52,11 @@
       "guclu": "Mistral'in kendi modelleri",
       "model": "mistral-small-latest",
       "egitim": "Ücretsiz planda varsayılan olarak evet; Admin > Privacy menüsünden kapat",
-      "not": "Adres ve model adı [Genel Bilgi]; 'modeller mistral' ile kontrol et."
+      "not": "Adres ve model adı [Genel Bilgi]; 'modeller mistral' ile kontrol et.",
+      "durum": "İPTAL (14 Ara 2026): API erişimi ödeme yöntemi istiyor (402); anahtar ortamdan kaldırıldı",
+      "kota": "—",
+      "olcum": "14 Ara 2026: anahtar geçerli (51 model listelendi) ama sohbet isteği 402 billing_no_api_budget_configured",
+      "ver": "Kullanılmaz; otomatik sırada yok. Yalnızca --saglayici mistral ile ve kullanıcı ücretli plan açarsa."
     },
     "cloudflare": {
       "liste_adi": "Cloudflare Workers AI",
@@ -58,7 +74,11 @@
       "guclu": "100'den fazla model; gömme ve konuşma modelleri de var",
       "model": "",
       "egitim": "[Doğrulanamadı]",
-      "not": "Listede ücretsiz olarak geçiyor; şartları ayrıca kontrol et."
+      "not": "Listede ücretsiz olarak geçiyor; şartları ayrıca kontrol et.",
+      "durum": "çalışıyor",
+      "kota": "yanıtta kota başlığı yok [Doğrulanamadı]",
+      "olcum": "5 yorumluk duygu testi: 5/5, 5,7 sn; model nvidia/nemotron-3-ultra-550b-a55b; 33 model",
+      "ver": "İKİNCİ TERCİH ve Groq yedeği: daha zor sınıflandırma, orta uzunlukta metin. Gömme (embedding) modelleri de var."
     },
     "ollama": {
       "liste_adi": "",
@@ -69,6 +89,20 @@
       "egitim": "Hayır: veri bilgisayardan çıkmaz",
       "not": "Önce 'ollama serve' ve 'ollama pull <model>'. Model boşsa yüklü ilk model kullanılır.",
       "yerel": true
+    },
+    "cohere": {
+      "liste_adi": "Cohere",
+      "base_url": "https://api.cohere.ai/compatibility/v1",
+      "anahtar": "COHERE_API_KEY",
+      "egitim": "[Doğrulanamadı] deneme (trial) anahtarı şartlarını kontrol et",
+      "guclu": "Gömme (embed) ve yeniden sıralama (rerank) modelleri; çok dilli arama ve RAG için",
+      "not": "OpenAI uyumlu adres [Genel Bilgi]. Deneme anahtarı aylık ve dakikalık sınırlı [Doğrulanamadı: sayılar].",
+      "model": "command-a-03-2025",
+      "durum": "çalışıyor (14 Ara 2026, deneme anahtarı)",
+      "ver": "İLK TERCİH: Türkçe dahil çok dilli gömme ve yeniden sıralama (anlamca arama, benzer metin bulma, RAG). Sohbette dördüncü yedek; aylık 1.000 çağrı sınırı yüzünden toplu sohbet işi verme.",
+      "kota": "Ayda 1.000 çağrı (tüm uç noktalar). Dakikada: sohbet 20, gömme 100, yeniden sıralama 10 (yanıt başlıkları)",
+      "olcum": "Sohbet command-a-03-2025: 5/5, 1,2 sn. Gömme embed-multilingual-light-v3.0: 384 boyut, 0,4 sn, \"kargo gecikti\"/\"teslimat geç geldi\" benzerliği 0,64. Yeniden sıralama rerank-multilingual-v3.0: doğru belge ilk sırada (0,77), 0,4 sn. Ayrıca ses yazıya çevirme (cohere-transcribe) ve belge ayrıştırma (parse-v5.0) modelleri var."
     }
-  }
+  },
+  "dagitim_kurali": "Gizli veri hiçbir ücretsiz API'ye gitmez (Yerel ya da Claude). Kısa basit iş: groq > nvidia > gemini > cohere > openrouter. Uzun belge, görsel, ses, video: gemini > nvidia. Gömme ve yeniden sıralama (arama, benzerlik): cohere > nvidia. Her yeni iş türünde önce 5 öğelik pilot. Ölçüm: 14 Aralık 2026."
 }
