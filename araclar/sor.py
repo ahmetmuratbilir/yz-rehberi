@@ -5,6 +5,7 @@ Kullanım:
   python -I sor.py "Türkiye'nin başkenti neresi?"
   python -I sor.py "Bu metni İngilizceye çevir" metin.txt
   python -I sor.py --uzun "Bu PDF notunu 5 maddede özetle" not.txt   (Gemini/Cohere öncelikli)
+  python -I sor.py --saglayici gemini "Soru"   (sağlayıcıyı sen seçersin; yedeğe geçilmez)
 
 Sağlayıcıyı devret.py seçer (groq > nvidia > gemini > cohere > openrouter); biri meşgulse sıradakine geçer.
 Girdide e-posta, telefon, IBAN, TC no, kart no ya da anahtar varsa göndermez; isim ve adresi YAKALAYAMAZ,
@@ -22,6 +23,11 @@ def main():
     argv = sys.argv[1:]
     uzun = '--uzun' in argv
     argv = [x for x in argv if x != '--uzun']
+    saglayici = None
+    if '--saglayici' in argv:  # sağlayıcıyı kullanıcı seçer (ör. YZ Mutfağı paneli); devret doğrular
+        i = argv.index('--saglayici')
+        saglayici = argv[i + 1] if i + 1 < len(argv) else None
+        del argv[i:i + 2]
     if not argv or argv[0] in ('-h', '--help'):
         print(__doc__)
         return
@@ -32,7 +38,7 @@ def main():
         girdi = ['--gorev', talimat + ' Türkçe yaz.' if 'çevir' not in talimat.lower() else talimat, '--girdi', dosya]
     else:
         girdi = ['--gorev', SISTEM_SORU, '--metin', talimat]
-    sys.argv = ['devret.py', 'gonder', '--max-token', '2048'] + girdi
+    sys.argv = ['devret.py', 'gonder', '--max-token', '2048'] + (['--saglayici', saglayici] if saglayici else []) + girdi
     devret.main()
 
 
