@@ -39,6 +39,11 @@ GIZLI = [
 
 
 AKTIF_IS = None  # sürmekte olan işin kimliği; iş yarıda kalırsa panele "hata" olayı yazılır
+# Sağlayıcının kota başlıkları (ör. Groq x-ratelimit-*): yalnızca son başarılı istekten, sayısal değerler.
+# Panel bunları "son görülen" diye gösterir; kalan kotanın kesin değeri değildir.
+KOTA_BASLIK = re.compile(r'^(x-ratelimit-[\w-]+|x-[\w-]*(remaining|limit)[\w-]*|retry-after)$', re.I)
+SON_KOTA = {}
+GORULEN_429 = [0]
 
 
 def hata(mesaj):
@@ -109,6 +114,17 @@ def kisa_ozet(metin, n=80):
     return metin[:n] + ('…' if len(metin) > n else '')
 
 
+def kota_kaydet(basliklar):
+    """Kota başlıklarından kısa ve sayısal görünenleri saklar (en fazla 12)."""
+    yeni = {}
+    for ad, deger in (basliklar or {}).items():
+        if KOTA_BASLIK.match(ad) and re.fullmatch(r'[\w.:, -]{1,40}', str(deger)) and len(yeni) < 12:
+            yeni[ad.lower()] = str(deger)
+    if yeni:
+        SON_KOTA.clear()
+        SON_KOTA.update(yeni)
+
+
 def istek(url, k, govde=None, zaman=180):
     basliklar = {'Content-Type': 'application/json', 'User-Agent': 'yz-workbench-devret/1.0'}
     if k:
@@ -118,9 +134,12 @@ def istek(url, k, govde=None, zaman=180):
         try:
             r = urllib.request.Request(url, data=veri, headers=basliklar, method='POST' if veri else 'GET')
             with urllib.request.urlopen(r, timeout=zaman) as y:
+                kota_kaydet(y.headers)
                 return json.loads(y.read().decode('utf-8'))
         except urllib.error.HTTPError as e:
             metin = e.read().decode('utf-8', 'replace')[:400]
+            if e.code == 429:
+                GORULEN_429[0] += 1
             if e.code in (429, 500, 502, 503, 504) and GECIS and deneme >= 1:
                 raise GeciciHata(f'HTTP {e.code}')
             if e.code in (429, 500, 502, 503, 504) and deneme < 3:
@@ -368,7 +387,8 @@ def komut_gonder(a):
             print(f'  {min(bas + a.grup, len(satirlar))}/{len(satirlar)} satır' + (f' · {eksik} satırın cevabı çözülemedi (cikti: null)' if eksik else ''), file=sys.stderr)
     if a.cikti:
         cikti.close()
-    olay('bitti', is_kimligi=is_kimligi, saglayici=aktif['ad'], model=aktif['model'], **toplam)
+    olay('bitti', is_kimligi=is_kimligi, saglayici=aktif['ad'], model=aktif['model'], kota=dict(SON_KOTA),
+         goruldu_429=GORULEN_429[0], **toplam)
     AKTIF_IS = None
     ad, model = aktif['ad'], aktif['model']
     print(f"[devret] {ad} · {model} · {toplam['istek']} istek · {toplam['girdi_token']} girdi + {toplam['cikti_token']} çıktı token. "
