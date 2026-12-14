@@ -17,7 +17,8 @@
       "durum": "çalışıyor, yavaş",
       "kota": "yanıtta kota başlığı yok; yoğunlukta 503 veriyor",
       "olcum": "5 yorumluk duygu testi: 5/5 (2 koşu), 35–160 sn; gemini-3.8-flash düşünme token harcar, max_tokens en az 3.000 olmalı; 70 model",
-      "ver": "UZUN ve ÇOKLU ORTAM: uzun PDF ya da ders notu özeti, görsel, ses, video, çok uzun bağlam. Hız gereken işte verme. Ücretsiz katman verisi eğitimde kullanılır."
+      "ver": "UZUN ve ÇOKLU ORTAM: uzun PDF ya da ders notu özeti, görsel, ses, video, çok uzun bağlam. Hız gereken işte verme. Ücretsiz katman verisi eğitimde kullanılır.",
+      "en_az_max_token": 3000
     },
     "openrouter": {
       "liste_adi": "OpenRouter",

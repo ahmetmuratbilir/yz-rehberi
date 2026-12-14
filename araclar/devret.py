@@ -38,7 +38,12 @@ GIZLI = [
 ]
 
 
+AKTIF_IS = None  # sürmekte olan işin kimliği; iş yarıda kalırsa panele "hata" olayı yazılır
+
+
 def hata(mesaj):
+    if AKTIF_IS:
+        olay('hata', is_kimligi=AKTIF_IS, neden=kisa_ozet(mesaj, 120))
     print('HATA: ' + mesaj, file=sys.stderr)
     sys.exit(2)
 
@@ -78,6 +83,32 @@ def anahtar(ad, s):
     return k
 
 
+OLAY_DOSYA = os.path.join(os.path.expanduser('~'), '.yz-ofis', 'olaylar.jsonl')
+GECIS = False  # otomatik seçimde True: kalıcı 429/5xx ya da boş cevapta sıradaki sağlayıcıya geçilir
+
+
+class GeciciHata(Exception):
+    """Sağlayıcı şu an iş görmüyor (kota, yoğunluk, boş cevap); sıradaki sağlayıcı denenebilir."""
+
+
+def olay(tur, **alanlar):
+    """YZ Ofisi paneli için tek satırlık olay yazar. İçerik yazılmaz; yalnızca sayılar ve maskeli kısa görev özeti."""
+    try:
+        os.makedirs(os.path.dirname(OLAY_DOSYA), exist_ok=True)
+        alanlar.update(zaman=time.time(), kaynak='devret', olay=tur)
+        with open(OLAY_DOSYA, 'a', encoding='utf-8') as f:
+            f.write(json.dumps(alanlar, ensure_ascii=False) + '\n')
+    except OSError:
+        pass  # kayıt yazılamazsa iş yine sürer
+
+
+def kisa_ozet(metin, n=80):
+    metin = re.sub(r'\s+', ' ', metin or '').strip()
+    for _, desen in GIZLI:
+        metin = desen.sub('[gizli]', metin)
+    return metin[:n] + ('…' if len(metin) > n else '')
+
+
 def istek(url, k, govde=None, zaman=180):
     basliklar = {'Content-Type': 'application/json', 'User-Agent': 'yz-workbench-devret/1.0'}
     if k:
@@ -90,12 +121,14 @@ def istek(url, k, govde=None, zaman=180):
                 return json.loads(y.read().decode('utf-8'))
         except urllib.error.HTTPError as e:
             metin = e.read().decode('utf-8', 'replace')[:400]
+            if e.code in (429, 500, 502, 503, 504) and GECIS and deneme >= 1:
+                raise GeciciHata(f'HTTP {e.code}')
             if e.code in (429, 500, 502, 503, 504) and deneme < 3:
                 try:
                     bekle = float(e.headers.get('Retry-After') or 0)
                 except ValueError:
                     bekle = 0
-                bekle = min(bekle or 5 * 2 ** deneme, 120)
+                bekle = min(bekle or 5 * 2 ** deneme, 5 if GECIS else 120)
                 print(f'  HTTP {e.code}; {bekle:.0f} sn sonra yeniden denenecek', file=sys.stderr)
                 time.sleep(bekle)
                 continue
@@ -152,8 +185,9 @@ def otomatik_sec(sag, gizli):
         if s.get('yerel') and yerel_acik(s):
             return ad, s
     neden = 'girdide gizli olabilecek veri var ve açık yerel model yok' if gizli else 'ücretsiz API anahtarı tanımlı değil ve açık yerel model yok'
-    print(f'YOK: {neden}. İşi kendin yap. Ücretsiz anahtar almak için: Groq (console.groq.com/keys), '
-          'sonra PowerShell: setx GROQ_API_KEY "<anahtar>" ve yeni bir terminal.', file=sys.stderr)
+    ipucu = (' Gizli veri ücretsiz API\'ye gitmez: Claude\'a ya da yerel modele (ollama serve) yaptır.' if gizli else
+             ' Ücretsiz anahtar almak için: Groq (console.groq.com/keys), sonra PowerShell: setx GROQ_API_KEY "<anahtar>" ve yeni bir terminal.')
+    print(f'YOK: {neden}. İşi kendin yap.' + ipucu, file=sys.stderr)
     sys.exit(ANAHTARSIZ)
 
 
@@ -162,7 +196,10 @@ def cevap_al(url, k, model, gorev, metin, max_token):
              'messages': [{'role': 'system', 'content': SISTEM + '\n\nGÖREV: ' + gorev}, {'role': 'user', 'content': metin}]}
     y = istek(url + '/chat/completions', k, govde)
     try:
-        return (y['choices'][0]['message'].get('content') or '').strip(), y.get('usage') or {}
+        icerik = (y['choices'][0]['message'].get('content') or '').strip()
+        if not icerik and GECIS:
+            raise GeciciHata('boş cevap')
+        return icerik, y.get('usage') or {}
     except (KeyError, IndexError, TypeError):
         hata('Beklenmeyen cevap: ' + json.dumps(y, ensure_ascii=False)[:300])
 
@@ -240,6 +277,8 @@ def komut_gonder(a):
     elif a.saglayici == 'otomatik':
         ad, s = otomatik_sec(sag, bool(gizli_tara(metin)) and not a.gizli_yok)
         print(f'[devret] otomatik seçim: {ad}', file=sys.stderr)
+        global GECIS
+        GECIS = not s.get('yerel')
     elif a.saglayici in sag:
         s, ad = sag[a.saglayici], a.saglayici
     else:
@@ -253,6 +292,43 @@ def komut_gonder(a):
     url = adres(s)
     k = anahtar(ad, s) if not a.url else (os.environ.get(a.anahtar_degiskeni) if a.anahtar_degiskeni else None)
     model = model_sec(ad, s, liste, a.model, url, k)
+    aktif = {'ad': ad, 's': s, 'url': url, 'k': k, 'model': model}
+    denenen = [ad]
+    is_kimligi = f'{int(time.time())}-{os.getpid()}'
+    global AKTIF_IS
+    AKTIF_IS = is_kimligi
+    olay('basladi', is_kimligi=is_kimligi, saglayici=ad, model=model, gorev=kisa_ozet(a.gorev),
+         toplam=len([x for x in metin.splitlines() if x.strip()][:a.sinir or None]) if a.satir else 1)
+
+    def sonraki():
+        """Otomatik sıradaki, anahtarı olan ve henüz denenmemiş sağlayıcıya geçer."""
+        for yeni in OTOMATIK_SIRA:
+            ys = sag.get(yeni)
+            if yeni in denenen or not ys or not os.environ.get(ys.get('anahtar') or ''):
+                continue
+            denenen.append(yeni)
+            yurl = adres(ys)
+            yk = os.environ.get(ys['anahtar'])
+            try:
+                ymodel = model_sec(yeni, ys, liste, None, yurl, yk)
+            except SystemExit:
+                continue
+            aktif.update(ad=yeni, s=ys, url=yurl, k=yk, model=ymodel)
+            return True
+        return False
+
+    def cagir(gorev_metni, girdi_metni):
+        while True:
+            try:
+                mt = max(a.max_token, aktif['s'].get('en_az_max_token') or 0)
+                return cevap_al(aktif['url'], aktif['k'], aktif['model'], gorev_metni, girdi_metni, mt)
+            except GeciciHata as e:
+                eski = aktif['ad']
+                if not sonraki():
+                    hata(f'{eski}: {e}; sırada başka kullanılabilir ücretsiz sağlayıcı yok.')
+                print(f'[devret] {eski}: {e} → {aktif["ad"]} ile sürüyor', file=sys.stderr)
+                olay('gecis', is_kimligi=is_kimligi, onceki=eski, saglayici=aktif['ad'], model=aktif['model'], neden=str(e))
+
     cikti = open(a.cikti, 'w', encoding='utf-8') if a.cikti else sys.stdout
     toplam = {'istek': 0, 'girdi_token': 0, 'cikti_token': 0}
 
@@ -262,7 +338,7 @@ def komut_gonder(a):
         toplam['cikti_token'] += u.get('completion_tokens') or 0
 
     if not a.satir:
-        cevap, u = cevap_al(url, k, model, a.gorev, metin, a.max_token)
+        cevap, u = cagir(a.gorev, metin)
         say(u)
         cikti.write(cevap + '\n')
     else:
@@ -275,10 +351,10 @@ def komut_gonder(a):
             if bas and a.bekle:
                 time.sleep(a.bekle)
             if a.grup > 1:
-                cevap, u = cevap_al(url, k, model, gorev, '\n'.join(f'{i}. {x}' for i, x in enumerate(parca, 1)), a.max_token)
+                cevap, u = cagir(gorev, '\n'.join(f'{i}. {x}' for i, x in enumerate(parca, 1)))
                 cevaplar = numarali_coz(cevap, len(parca))
             else:
-                cevap, u = cevap_al(url, k, model, gorev, parca[0], a.max_token)
+                cevap, u = cagir(gorev, parca[0])
                 cevaplar = [cevap]
             say(u)
             eksik = sum(c is None for c in cevaplar)
@@ -288,9 +364,13 @@ def komut_gonder(a):
                     kayit['ham'] = cevap  # çözülemeyen grubun ham cevabı; elle eşlenebilir
                 cikti.write(json.dumps(kayit, ensure_ascii=False) + '\n')
             cikti.flush()
+            olay('ilerleme', is_kimligi=is_kimligi, saglayici=aktif['ad'], bitti=min(bas + a.grup, len(satirlar)), toplam=len(satirlar))
             print(f'  {min(bas + a.grup, len(satirlar))}/{len(satirlar)} satır' + (f' · {eksik} satırın cevabı çözülemedi (cikti: null)' if eksik else ''), file=sys.stderr)
     if a.cikti:
         cikti.close()
+    olay('bitti', is_kimligi=is_kimligi, saglayici=aktif['ad'], model=aktif['model'], **toplam)
+    AKTIF_IS = None
+    ad, model = aktif['ad'], aktif['model']
     print(f"[devret] {ad} · {model} · {toplam['istek']} istek · {toplam['girdi_token']} girdi + {toplam['cikti_token']} çıktı token. "
           'TASLAK: en az 5 öğeyi ya da %10\'unu kontrol et.', file=sys.stderr)
 
