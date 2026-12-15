@@ -1,0 +1,2 @@
+{"istem": "istem_kisa.txt", "girdiler": ["musteriler.csv", "kod"], "istasyon": "belge",
+ "not": "Büyük iş karşılaştırması (adım 4): aynı iş, --istem istem_kisa.txt ile istem_titiz.txt. Gizli testler gizli_test.py (girdilerde yok). Doğru değerler: 36 kayıp, %13,9 iade, Antalya ilk."}

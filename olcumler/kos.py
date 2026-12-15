@@ -112,13 +112,15 @@ def main():
     ap.add_argument('--model', default='sonnet'); ap.add_argument('--ilk', type=int)
     ap.add_argument('--tekrar', type=int, default=1); ap.add_argument('--kuru', action='store_true')
     ap.add_argument('--zaman', type=int, default=1800, help='koşu başına saniye sınırı')
+    ap.add_argument('--istem', help='is.json istemi yerine bu klasördeki istem dosyası (ör. istem_titiz.txt)')
     ap.add_argument('--surdur', type=int, default=3, help='sonuç dosyası yoksa oturumu en çok bu kadar sürdür (arka plan bildirimi yerine)')
     ap.add_argument('--eklenti', action='append', default=[], help='bu oturuma yüklenecek eklenti klasörü (--plugin-dir)')
     a = ap.parse_args()
     is_klasoru = os.path.join(KOK, 'veri', a.is_)
     tanim = json.load(open(os.path.join(is_klasoru, 'is.json'), encoding='utf-8'))
     ek, izin, yasak = yol_ayari(a.yol)
-    istem = open(os.path.join(is_klasoru, tanim['istem']), encoding='utf-8').read().strip()
+    istem_adi = a.istem or tanim['istem']
+    istem = open(os.path.join(is_klasoru, istem_adi), encoding='utf-8').read().strip()
     istem = istem.replace('{n}', str(a.ilk or tanim.get('n', ''))) + ek
     puan = puan_yukle(is_klasoru)
     for k in range(a.tekrar):
@@ -157,7 +159,7 @@ def main():
                 break
         sure = round(time.time() - bas)
         j['total_cost_usd'] = sum(maliyetler); j['num_turns'] = turlar
-        kayit = {'tarih': time.strftime('%Y-%m-%d'), 'is': a.is_ + (f'@{a.ilk}' if a.ilk else ''), 'yol': a.yol, 'model': a.model,
+        kayit = {'tarih': time.strftime('%Y-%m-%d'), 'is': a.is_ + (f'@{a.ilk}' if a.ilk else ''), 'yol': a.yol + (f' · {istem_adi}' if a.istem else ''), 'model': a.model,
                  'toplam': p['toplam'], 'gelen': p['gelen'], 'dogru': p['dogru'], 'oran': round(p['dogru'] / p['toplam'], 4) if p['toplam'] else None,
                  'maliyet_usd': round(j.get('total_cost_usd') or 0, 4), 'tur': j.get('num_turns'), 'sure_sn': sure,
                  'oturum': j.get('session_id'), 'surdurme': len(maliyetler) - 1, 'anahtar_erisimi': anahtar_erisimi(j.get('session_id')), 'not': p.get('ayrinti', '')[:300]}
