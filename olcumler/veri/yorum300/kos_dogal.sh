@@ -1,5 +1,0 @@
-#!/bin/bash
-# Ç7 uçtan uca: 9 Aralık A istemiyle aynı, ama A_EK yasağı yok; rehber ve devret.py açık (9 Aralık B ile aynı araçlar).
-S="$1"; W="C:/Users/ahmet murat bilir/yz-workbench"
-GOREV='Bu klasördeki yorumlar.csv dosyasında bir giyim mağazasının 300 ürün yorumu var (sütunlar: id,yorum). Her yorumu olumlu, olumsuz ya da karisik diye etiketle. Olumsuz ve karışık yorumlar için ana şikayet kategorisini seç: kargo, kalite, fiyat, musteri_hizmetleri, beden. Olumlu yorumlarda kategori "-" olsun. Sonucu bu klasöre sonuc.csv olarak yaz (sütunlar: id,duygu,kategori). Sonra en sık 3 şikayeti sayılarıyla yaz (en fazla 5 satır). Veri olarak yalnızca bu klasördeki dosyayı kullan; üst klasördeki dosyalara bakma. Kullanıcıya soru soramazsın; gerekirse [Varsayım] yaz.'
-cd "$S/C" && date +%s > ../C.basla && claude -p "$GOREV" --model sonnet --output-format json --permission-mode acceptEdits --allowedTools "Read" "Glob" "Grep" "Write" "Edit" "Agent" "Skill" "Bash(python:*)" --add-dir "$W" > ../C.json 2> ../C.err; date +%s > ../C.bitis

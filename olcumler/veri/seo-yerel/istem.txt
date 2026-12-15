@@ -1,0 +1,9 @@
+Bu klasörde kurgusal bir nakliyat işletmesinin site bilgisi (site.md), son 28 günün Search Console verisi (gsc.csv) ve Keyword Planner verisi (kp.csv) var. Bu işletme için anahtar kelime analizi yap. Sonucu bu klasöre rapor.json olarak yaz; biçim:
+{
+ "kumeler": [{"ad": "...", "anahtar_kelimeler": [{"kelime": "...", "hacim": <kp.csv'deki sayı ya da null>}], "sayfa": "<site haritasındaki URL ya da yeni URL>", "niyet": "ticari|bilgi|marka|alakasiz"}],
+ "yamyamlik": [{"sorgu": "...", "sayfalar": ["...", "..."], "oneri": "..."}],
+ "hizli_kazanc": ["<en fazla 3 sorgu>"],
+ "dislananlar": [{"kelime": "...", "neden": "..."}],
+ "yeni_sayfa": [{"url": "...", "hedef_kelime": "...", "neden": "..."}]
+}
+Hacim yalnızca kp.csv'den alınır; kp.csv'de yoksa ya da boşsa null yaz. Ayrıca en fazla 8 satırlık bir özet ver. Veri olarak yalnızca bu klasördeki dosyaları kullan; web araması yapma. Kullanıcıya soru soramazsın; gerekirse [Varsayım] yaz.

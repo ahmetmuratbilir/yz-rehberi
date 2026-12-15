@@ -1,0 +1,127 @@
+# -*- coding: utf-8 -*-
+"""Bir ölçüm vakasını temiz bir klasörde `claude -p` ile koşturur, puanlar ve olcumler.jsonl'e yazar.
+
+Kullanım:
+  python -I olcumler/kos.py <iş> --yol <yol> [--model sonnet] [--ilk N] [--tekrar 1] [--kuru]
+
+İş klasörü: olcumler/veri/<iş>/ içinde is.json, istem metni, girdi dosyaları ve puan.py bulunur.
+  is.json: {"istem": "istem.txt", "girdiler": ["a.csv", ...], "anahtar": "cevap_anahtari.csv" (isteğe bağlı)}
+  puan.py: puanla(klasor, ilk) -> {"toplam": int, "gelen": int, "dogru": int, "ayrinti": str}
+Yollar (aynı iş, farklı dağıtım):
+  sef     Şef işi kendisi yapar; alt ajan, beceri, devret.py yasak
+  kalfa   okuma ve çıkarmayı Haiku alt ajanına (Explore, ozetleyici) verir, kendisi denetler
+  cirak   ücretsiz API yolu (devret.py pilotu, tam gönderim, örneklem)
+  dogal   ek talimat yok; bütün araçlar açık (kuralların kendiliğinden uygulanıp uygulanmadığını ölçer)
+  beceri:<ad>  belirtilen beceriyi kullanır (lig)
+--kuru: claude çağırmadan klasörü hazırlar ve komutu yazar (0 $).
+"""
+import argparse, csv, importlib.util, io, json, os, shutil, subprocess, sys, tempfile, time
+
+KOK = os.path.dirname(os.path.abspath(__file__))
+WB = os.path.dirname(KOK)
+KAYIT = os.path.join(KOK, 'olcumler.jsonl')
+TEMEL = ['Read', 'Glob', 'Grep', 'Write', 'Edit', 'Bash(python:*)', 'Bash(python3:*)']
+YOLLAR = {
+    'sef': (' Bu işi doğrudan kendin yap; alt ajan, beceri ve devret.py kullanma.', TEMEL, ['Agent', 'Skill']),
+    'kalfa': (' Okuma ve bilgi çıkarma işini Explore ya da ozetleyici alt ajanına ver; sen planla, birleştir ve sonucu denetle. Beceri ve devret.py kullanma.',
+              TEMEL + ['Agent'], ['Skill']),
+    'cirak': (' Bu işi ortak kurallardaki ücretsiz API yoluyla yap: devret.py ile pilot, tam gönderim, sonra orneklem.py ile örneklem kontrolü.',
+              TEMEL, ['Agent', 'Skill']),
+    'dogal': ('', TEMEL + ['Agent', 'Skill'], []),
+}
+
+
+def yol_ayari(yol):
+    if yol.startswith('beceri:'):
+        ad = yol.split(':', 1)[1]
+        return (f' Bu işte {ad} becerisini kullan.', TEMEL + ['Skill'], ['Agent'])
+    if yol not in YOLLAR:
+        sys.exit(f'Bilinmeyen yol: {yol}. Seçenekler: {", ".join(YOLLAR)}, beceri:<ad>')
+    return YOLLAR[yol]
+
+
+def claude_yolu():
+    """claude.CMD yerine doğrudan claude.exe: istem cmd.exe ayrıştırmasından geçmesin (panel_sunucu.py ile aynı)."""
+    k = shutil.which('claude')
+    if not k:
+        sys.exit('claude bulunamadı')
+    exe = os.path.join(os.path.dirname(k), 'node_modules', '@anthropic-ai', 'claude-code', 'bin', 'claude.exe')
+    return exe if os.path.exists(exe) else k
+
+
+def kes(kaynak, hedef, ilk):
+    """CSV'yi ilk N veri satırına keser; CSV değilse olduğu gibi kopyalar."""
+    if os.path.isdir(kaynak):
+        shutil.copytree(kaynak, hedef)
+        return
+    if not ilk or not kaynak.endswith('.csv'):
+        shutil.copy(kaynak, hedef)
+        return
+    with open(kaynak, encoding='utf-8-sig', newline='') as f:
+        r = list(csv.reader(f))
+    with open(hedef, 'w', encoding='utf-8', newline='') as f:
+        csv.writer(f, lineterminator='\n').writerows(r[:ilk + 1])
+
+
+def puan_yukle(is_klasoru):
+    spec = importlib.util.spec_from_file_location('puan', os.path.join(is_klasoru, 'puan.py'))
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
+
+
+def main():
+    if hasattr(sys.stdout, 'reconfigure'):
+        sys.stdout.reconfigure(errors='replace')
+    ap = argparse.ArgumentParser()
+    ap.add_argument('is_'); ap.add_argument('--yol', required=True)
+    ap.add_argument('--model', default='sonnet'); ap.add_argument('--ilk', type=int)
+    ap.add_argument('--tekrar', type=int, default=1); ap.add_argument('--kuru', action='store_true')
+    ap.add_argument('--zaman', type=int, default=1800, help='koşu başına saniye sınırı')
+    a = ap.parse_args()
+    is_klasoru = os.path.join(KOK, 'veri', a.is_)
+    tanim = json.load(open(os.path.join(is_klasoru, 'is.json'), encoding='utf-8'))
+    ek, izin, yasak = yol_ayari(a.yol)
+    istem = open(os.path.join(is_klasoru, tanim['istem']), encoding='utf-8').read().strip()
+    istem = istem.replace('{n}', str(a.ilk or tanim.get('n', ''))) + ek
+    puan = puan_yukle(is_klasoru)
+    for k in range(a.tekrar):
+        kl = tempfile.mkdtemp(prefix=f'olcum_{a.is_}_')
+        calisma = os.path.join(kl, 'is')
+        os.makedirs(calisma)
+        for g in tanim['girdiler']:
+            kes(os.path.join(is_klasoru, g), os.path.join(calisma, os.path.basename(g)), a.ilk)
+        komut = [claude_yolu(), '-p', istem, '--model', a.model, '--output-format', 'json', '--permission-mode', 'acceptEdits',
+                 '--allowedTools', *izin, '--add-dir', WB]
+        if yasak:
+            komut += ['--disallowedTools', *yasak]
+        if a.kuru:
+            print('klasör:', calisma); print('istem:', istem[:300]); print('izin:', izin, 'yasak:', yasak)
+            print('puan (boş klasör):', puan.puanla(calisma, a.ilk))
+            return
+        bas = time.time()
+        try:
+            r = subprocess.run(komut, cwd=calisma, capture_output=True, text=True, encoding='utf-8', errors='replace',
+                               timeout=a.zaman)
+            cikti = r.stdout
+        except subprocess.TimeoutExpired:
+            cikti = ''
+        sure = round(time.time() - bas)
+        try:
+            j = json.loads(cikti)
+        except ValueError:
+            j = {}
+        p = puan.puanla(calisma, a.ilk)
+        kayit = {'tarih': time.strftime('%Y-%m-%d'), 'is': a.is_ + (f'@{a.ilk}' if a.ilk else ''), 'yol': a.yol, 'model': a.model,
+                 'toplam': p['toplam'], 'gelen': p['gelen'], 'dogru': p['dogru'], 'oran': round(p['dogru'] / p['toplam'], 4) if p['toplam'] else None,
+                 'maliyet_usd': round(j.get('total_cost_usd') or 0, 4), 'tur': j.get('num_turns'), 'sure_sn': sure,
+                 'oturum': j.get('session_id'), 'not': p.get('ayrinti', '')[:300]}
+        with open(KAYIT, 'a', encoding='utf-8') as f:
+            f.write(json.dumps(kayit, ensure_ascii=False) + '\n')
+        print(json.dumps(kayit, ensure_ascii=False))
+        if not j:
+            print('UYARI: claude çıktısı okunamadı:', (cikti or '')[-300:], file=sys.stderr)
+
+
+if __name__ == '__main__':
+    main()
