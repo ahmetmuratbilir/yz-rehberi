@@ -31,6 +31,10 @@ YOLLAR = {
 }
 
 
+SURDUR = ('Arka plandaki iş bittiyse sonucu topla ve işi tamamla; kesildiyse aynı komutu --devam ile ön planda '
+           '(Bash zaman aşımı 600000 ms) yeniden çalıştır. Sonuç dosyasını yazmadan bitirme.')
+
+
 def yol_ayari(yol):
     if yol.startswith('beceri:'):
         ad = yol.split(':', 1)[1]
@@ -88,6 +92,8 @@ def main():
     ap.add_argument('--model', default='sonnet'); ap.add_argument('--ilk', type=int)
     ap.add_argument('--tekrar', type=int, default=1); ap.add_argument('--kuru', action='store_true')
     ap.add_argument('--zaman', type=int, default=1800, help='koşu başına saniye sınırı')
+    ap.add_argument('--surdur', type=int, default=3, help='sonuç dosyası yoksa oturumu en çok bu kadar sürdür (arka plan bildirimi yerine)')
+    ap.add_argument('--eklenti', action='append', default=[], help='bu oturuma yüklenecek eklenti klasörü (--plugin-dir)')
     a = ap.parse_args()
     is_klasoru = os.path.join(KOK, 'veri', a.is_)
     tanim = json.load(open(os.path.join(is_klasoru, 'is.json'), encoding='utf-8'))
@@ -105,27 +111,36 @@ def main():
                  '--allowedTools', *izin, '--add-dir', WB]
         if yasak:
             komut += ['--disallowedTools', *yasak]
+        for e in a.eklenti:
+            komut += ['--plugin-dir', e]
         if a.kuru:
             print('klasör:', calisma); print('istem:', istem[:300]); print('izin:', izin, 'yasak:', yasak)
             print('puan (boş klasör):', puan.puanla(calisma, a.ilk))
             return
         bas = time.time()
-        try:
-            r = subprocess.run(komut, cwd=calisma, capture_output=True, text=True, encoding='utf-8', errors='replace',
-                               timeout=a.zaman)
-            cikti = r.stdout
-        except subprocess.TimeoutExpired:
-            cikti = ''
+        j, maliyetler, turlar = {}, [], 0
+        for deneme in range(1 + a.surdur):
+            k_ = komut if deneme == 0 else [komut[0], '-p', SURDUR, '--resume', j['session_id'], *komut[3:]]
+            try:
+                r = subprocess.run(k_, cwd=calisma, capture_output=True, text=True, encoding='utf-8', errors='replace',
+                                   timeout=a.zaman)
+                cikti = r.stdout
+            except subprocess.TimeoutExpired:
+                cikti = ''
+            try:
+                j = json.loads(cikti)
+            except ValueError:
+                j = {}
+            maliyetler.append(round(j.get('total_cost_usd') or 0, 4)); turlar += j.get('num_turns') or 0
+            p = puan.puanla(calisma, a.ilk)
+            if p['gelen'] or not j.get('session_id'):
+                break
         sure = round(time.time() - bas)
-        try:
-            j = json.loads(cikti)
-        except ValueError:
-            j = {}
-        p = puan.puanla(calisma, a.ilk)
+        j['total_cost_usd'] = sum(maliyetler); j['num_turns'] = turlar
         kayit = {'tarih': time.strftime('%Y-%m-%d'), 'is': a.is_ + (f'@{a.ilk}' if a.ilk else ''), 'yol': a.yol, 'model': a.model,
                  'toplam': p['toplam'], 'gelen': p['gelen'], 'dogru': p['dogru'], 'oran': round(p['dogru'] / p['toplam'], 4) if p['toplam'] else None,
                  'maliyet_usd': round(j.get('total_cost_usd') or 0, 4), 'tur': j.get('num_turns'), 'sure_sn': sure,
-                 'oturum': j.get('session_id'), 'not': p.get('ayrinti', '')[:300]}
+                 'oturum': j.get('session_id'), 'surdurme': len(maliyetler) - 1, 'not': p.get('ayrinti', '')[:300]}
         with open(KAYIT, 'a', encoding='utf-8') as f:
             f.write(json.dumps(kayit, ensure_ascii=False) + '\n')
         print(json.dumps(kayit, ensure_ascii=False))
