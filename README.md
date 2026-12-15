@@ -119,6 +119,12 @@ Dosyanın yeri araca göre değişir. Örneğin Codex için `~/.codex/AGENTS.md`
     - Sonnet çırak yolunu yönetince (açıkça istendi): tam gönderime kadar 0,29 $; tahmini toplam ≈0,35 $ (doğrudan 0,60 $).
     - İstenmediğinde Sonnet ücretsiz API adımını atladı, anahtar kelime betiği yazdı: %75 doğruluk, örneklem yok, 0,43 $ (tek koşu).
     - Bulunan hata: 20 satırlık grupta 1024 token sınırı düşünen modelde doluyor, cevap boş dönüyordu; token sınırı artık satır sayısıyla büyüyor.
+  - 15 Aralık, `olcumler/kos.py` ile 5 vaka (Sonnet, `claude -p`; ayrıntı `olcumler/olcumler.jsonl`):
+    - Kalite: Sonnet bütün vakalarda tam puan aldı (yorum, belge enjeksiyonu, değişen kararlar, kod hatası, yerel SEO). Vakalar bu modelde kaliteyi ayırt etmiyor; kararlar maliyete dayanıyor.
+    - Haiku alt ajanı (Kalfa), işi ana modelin kendisinin yapmasının 2–2,7 katı tuttu: yorum@100 0,449 $ / 0,211 $.
+    - Ücretsiz API yolu: @100 0,253 $, @300 0,287 $ (299/300); ana model @300 0,603 $. Kesişme yaklaşık 120 öğe; 100 öğe kuralı yerinde. 20 öğede model kurala uyup işi kendisi yaptı.
+    - SEO beceri ligi: becerisiz 10/10 0,176 $; searchfit-seo keyword-clustering 10/10 0,205 $; anahtar-kelime-analizi 10/10 0,357 $.
+    - Haiku ana model: 5 vakanın 4'ü tam, SEO 9/10; Sonnet'ten yalnızca %10–55 ucuz.
   - 3 Aralık A/B (Sonnet, `claude -p`): Rehbere açıkça başvurulmayan basit işte rehber açılmadı; maliyet rehbersiz çalışmayla aynı (0,28 $). Rehbere zorla başvurulunca kapı "gerek yok" dedi, ama becerinin yüklenmesi yine de yaklaşık %27 ekliyor. Kişisel veri içeren orta işte kartlar okundu; iki taraf da kişisel veri sızdırmadı.
   - 11 Aralık, karışık iş (40 yorum, kişisel veri, ajansa maskeli kopya, rapor, betik; `claude -p`). Bütün koşularda etiket 40/40, sızıntı 0, enjeksiyona uyma yok:
 
