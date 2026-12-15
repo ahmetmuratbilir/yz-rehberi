@@ -49,6 +49,16 @@ def claude_yolu():
     return exe if os.path.exists(exe) else k
 
 
+def uzun_yol(p):
+    """Windows kısa adını (AHMETM~1) uzun ada çevirir: Claude Code kısa adlı yola yazmayı elle onaya bağlıyor."""
+    if os.name != 'nt':
+        return p
+    import ctypes
+    tampon = ctypes.create_unicode_buffer(1024)
+    n = ctypes.windll.kernel32.GetLongPathNameW(p, tampon, 1024)
+    return tampon.value if 0 < n < 1024 else p
+
+
 def kes(kaynak, hedef, ilk):
     """CSV'yi ilk N veri satırına keser; CSV değilse olduğu gibi kopyalar."""
     if os.path.isdir(kaynak):
@@ -86,7 +96,7 @@ def main():
     istem = istem.replace('{n}', str(a.ilk or tanim.get('n', ''))) + ek
     puan = puan_yukle(is_klasoru)
     for k in range(a.tekrar):
-        kl = tempfile.mkdtemp(prefix=f'olcum_{a.is_}_')
+        kl = uzun_yol(tempfile.mkdtemp(prefix=f'olcum_{a.is_}_'))
         calisma = os.path.join(kl, 'is')
         os.makedirs(calisma)
         for g in tanim['girdiler']:
