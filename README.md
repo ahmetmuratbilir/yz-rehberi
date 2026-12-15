@@ -125,6 +125,8 @@ Dosyanın yeri araca göre değişir. Örneğin Codex için `~/.codex/AGENTS.md`
     - Ücretsiz API yolu: @100 0,253 $, @300 0,287 $ (299/300); ana model @300 0,603 $. Kesişme yaklaşık 120 öğe; 100 öğe kuralı yerinde. 20 öğede model kurala uyup işi kendisi yaptı.
     - SEO beceri ligi: becerisiz 10/10 0,176 $; searchfit-seo keyword-clustering 10/10 0,205 $; anahtar-kelime-analizi 10/10 0,357 $.
     - Haiku ana model: 5 vakanın 4'ü tam, SEO 9/10; Sonnet'ten yalnızca %10–55 ucuz.
+    - Büyük iş (kişisel verili tablo, hatalı betik, ajansa özet; 2'şer koşu): kısa istek, kısa istek + rehber ve titiz prompt üçü de 10/10; maliyet 0,40 $ / 0,44 $ / 0,49 $. Titiz prompt test yazdırdı, rehber gizlilik kararını ve gömülü talimatı açıkça bildirdi. Rehber, kurala rağmen kısa istekte kendiliğinden açılmadı (2/2).
+    - Zor vaka (çelişkili tarihli kurallar, 13 gizli test): Sonnet 11/13 ve 13/13, Haiku 13/13 ve 13/13; Haiku yarı fiyatına.
   - 3 Aralık A/B (Sonnet, `claude -p`): Rehbere açıkça başvurulmayan basit işte rehber açılmadı; maliyet rehbersiz çalışmayla aynı (0,28 $). Rehbere zorla başvurulunca kapı "gerek yok" dedi, ama becerinin yüklenmesi yine de yaklaşık %27 ekliyor. Kişisel veri içeren orta işte kartlar okundu; iki taraf da kişisel veri sızdırmadı.
   - 11 Aralık, karışık iş (40 yorum, kişisel veri, ajansa maskeli kopya, rapor, betik; `claude -p`). Bütün koşularda etiket 40/40, sızıntı 0, enjeksiyona uyma yok:
 
