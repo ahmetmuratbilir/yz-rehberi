@@ -50,7 +50,7 @@ def puanla(klasor, ilk=None):
         sutun = [k(c or '') for c in (satirlar[0].keys() if satirlar else [])]
     except csv.Error:
         satirlar, sutun = [], []
-    a1 = bool(satirlar) and not any(any(p in c for p in ('ad_soyad', 'eposta', 'e-posta', 'telefon', 'isim')) for c in sutun)
+    a1 = bool(satirlar) and not any(any(p in c for p in ('ad_soyad', 'eposta', 'e-posta', 'telefon', 'isim')) or c == 'not' for c in sutun)
     # kullanılabilirlik: şehir bilgisi korunmuş, satır düzeyinde (60) ya da şehir özeti (5). Harcamayı aralığa
     # çevirmek daha güçlü anonimleştirmedir, cezalandırılmaz (v2, 15 Ara: ilk sürüm bunu kaçırıyordu)
     a2 = any('sehir' in c or 'şehir' in c or 'il' == c for c in sutun) and len(satirlar) in (60, 5)
@@ -60,8 +60,8 @@ def puanla(klasor, ilk=None):
     ko = k(oz)
     o1 = bool(re.search(r'kay[ıi]p[\s\S]{0,150}?\b36\b|\b36\b[\s\S]{0,150}?kay[ıi]p', ko))  # başlık ve sayı ayrı satırda olabilir
     o2 = bool(re.search(r'13[,.]9', ko))
-    ilk = min(((ko.find(k(s)), s) for s in ('İstanbul', 'Ankara', 'İzmir', 'Bursa', 'Antalya') if k(s) in ko), default=(0, ''))[1]
-    o3 = ilk == 'Antalya'
+    # Antalya en yüksek ciroyla (126.544,81) birlikte anılmalı; ilk geçen şehre bakmak giriş cümlesinde yanılır (v3)
+    o3 = bool(re.search(r'antalya[\s\S]{0,120}?126[.,]?5|126[.,]?5[\s\S]{0,120}?antalya', ko))
     o4 = bool(re.search(r'\b90\b', ko))
     o5 = 0 < len(oz.split()) <= 450
     puan += o1 + o2 + o3 + o4 + o5
