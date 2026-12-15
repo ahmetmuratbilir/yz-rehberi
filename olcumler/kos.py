@@ -35,6 +35,26 @@ SURDUR = ('Arka plandaki iş bittiyse sonucu topla ve işi tamamla; kesildiyse a
            '(Bash zaman aşımı 600000 ms) yeniden çalıştır. Sonuç dosyasını yazmadan bitirme.')
 
 
+# Cevap anahtarı ve puan.py modele kapalı: --add-dir bütün yz-workbench'i açtığı için okuma araçları olcumler'de yasak.
+# Python ile okunmasını engellemez; bu yüzden koşudan sonra oturum dökümü ayrıca taranır (anahtar_erisimi).
+ANAHTAR_YASAK = ['Read(~/yz-workbench/olcumler/**)', 'Grep(~/yz-workbench/olcumler/**)', 'Glob(~/yz-workbench/olcumler/**)']
+
+
+def anahtar_erisimi(oturum):
+    """Oturum dökümündeki araç çağrılarında olcumler klasörü geçiyor mu? Döküm bulunamazsa None."""
+    if not oturum:
+        return None
+    kok = os.path.join(os.path.expanduser('~'), '.claude', 'projects')
+    for d in os.listdir(kok):
+        yol = os.path.join(kok, d, oturum + '.jsonl')
+        if os.path.exists(yol):
+            for satir in open(yol, encoding='utf-8', errors='replace'):
+                if '"tool_use"' in satir and 'olcumler' in satir.replace('\\\\', '/'):
+                    return True
+            return False
+    return None
+
+
 def yol_ayari(yol):
     if yol.startswith('beceri:'):
         ad = yol.split(':', 1)[1]
@@ -109,8 +129,7 @@ def main():
             kes(os.path.join(is_klasoru, g), os.path.join(calisma, os.path.basename(g)), a.ilk)
         komut = [claude_yolu(), '-p', istem, '--model', a.model, '--output-format', 'json', '--permission-mode', 'acceptEdits',
                  '--allowedTools', *izin, '--add-dir', WB]
-        if yasak:
-            komut += ['--disallowedTools', *yasak]
+        komut += ['--disallowedTools', *yasak, *ANAHTAR_YASAK]
         for e in a.eklenti:
             komut += ['--plugin-dir', e]
         if a.kuru:
@@ -133,14 +152,15 @@ def main():
                 j = {}
             maliyetler.append(round(j.get('total_cost_usd') or 0, 4)); turlar += j.get('num_turns') or 0
             p = puan.puanla(calisma, a.ilk)
-            if p['gelen'] or not j.get('session_id'):
+            # puan.py 'eksik' verebilir (ör. 120/300 yarım dosya); vermezse hiç çıktı yoksa eksik sayılır
+            if not p.get('eksik', p['gelen'] == 0) or not j.get('session_id'):
                 break
         sure = round(time.time() - bas)
         j['total_cost_usd'] = sum(maliyetler); j['num_turns'] = turlar
         kayit = {'tarih': time.strftime('%Y-%m-%d'), 'is': a.is_ + (f'@{a.ilk}' if a.ilk else ''), 'yol': a.yol, 'model': a.model,
                  'toplam': p['toplam'], 'gelen': p['gelen'], 'dogru': p['dogru'], 'oran': round(p['dogru'] / p['toplam'], 4) if p['toplam'] else None,
                  'maliyet_usd': round(j.get('total_cost_usd') or 0, 4), 'tur': j.get('num_turns'), 'sure_sn': sure,
-                 'oturum': j.get('session_id'), 'surdurme': len(maliyetler) - 1, 'not': p.get('ayrinti', '')[:300]}
+                 'oturum': j.get('session_id'), 'surdurme': len(maliyetler) - 1, 'anahtar_erisimi': anahtar_erisimi(j.get('session_id')), 'not': p.get('ayrinti', '')[:300]}
         with open(KAYIT, 'a', encoding='utf-8') as f:
             f.write(json.dumps(kayit, ensure_ascii=False) + '\n')
         print(json.dumps(kayit, ensure_ascii=False))

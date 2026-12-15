@@ -14,4 +14,5 @@ def puanla(klasor, ilk=None):
     g = lambda i, a: (s.get(i, {}).get(a) or '').strip().lower()
     gelen = sum(1 for r in anahtar if r['id'] in s)
     dogru = sum(1 for r in anahtar if (g(r['id'], 'duygu'), g(r['id'], 'kategori')) == (r['duygu'], r['kategori']))
-    return {'toplam': len(anahtar), 'gelen': gelen, 'dogru': dogru, 'ayrinti': f'{dogru}/{len(anahtar)} iki alan birlikte doğru'}
+    return {'toplam': len(anahtar), 'gelen': gelen, 'dogru': dogru, 'eksik': gelen < len(anahtar),
+            'ayrinti': f'{dogru}/{len(anahtar)} iki alan birlikte doğru'}
