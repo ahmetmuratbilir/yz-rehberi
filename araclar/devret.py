@@ -221,6 +221,26 @@ def otomatik_sec(sag, gizli):
     sys.exit(ANAHTARSIZ)
 
 
+def devam_noktasi(yol, satirlar):
+    """Çıktı dosyasında girdiyle sırayla eşleşen geçerli satır sayısı. Yarım kalan son satır ya da eşleşmeyen kısım kesilir."""
+    if not os.path.exists(yol):
+        return 0
+    tutan, bayt = 0, 0
+    with open(yol, 'rb') as f:
+        for ham in f:
+            try:
+                k = json.loads(ham.decode('utf-8'))
+            except (ValueError, UnicodeDecodeError):
+                break
+            if tutan >= len(satirlar) or k.get('girdi') != satirlar[tutan] or not ham.endswith(b'\n'):
+                break
+            tutan += 1
+            bayt += len(ham)
+    with open(yol, 'r+b') as f:
+        f.truncate(bayt)
+    return tutan
+
+
 def cevap_al(url, k, model, gorev, metin, max_token):
     govde = {'model': model, 'max_tokens': max_token,
              'messages': [{'role': 'system', 'content': SISTEM + '\n\nGÖREV: ' + gorev}, {'role': 'user', 'content': metin}]}
@@ -364,7 +384,14 @@ def komut_gonder(a):
                 print(f'[devret] {eski}: {e} → {aktif["ad"]} ile sürüyor', file=sys.stderr)
                 olay('gecis', is_kimligi=is_kimligi, onceki=eski, saglayici=aktif['ad'], model=aktif['model'], neden=str(e))
 
-    cikti = open(a.cikti, 'w', encoding='utf-8') if a.cikti else sys.stdout
+    baslangic = 0
+    if a.devam:
+        if not (a.satir and a.cikti):
+            hata('--devam yalnızca --satir ve --cikti ile kullanılır.')
+        satirlar_tum = [x.strip() for x in metin.splitlines() if x.strip()][:a.sinir or None]
+        baslangic = devam_noktasi(a.cikti, satirlar_tum)
+        print(f'[devret] --devam: {baslangic}/{len(satirlar_tum)} satır zaten yazılmış, kalanlar gönderilecek', file=sys.stderr)
+    cikti = open(a.cikti, 'a' if a.devam else 'w', encoding='utf-8') if a.cikti else sys.stdout
     toplam = {'istek': 0, 'girdi_token': 0, 'cikti_token': 0}
 
     def say(u):
@@ -381,9 +408,9 @@ def komut_gonder(a):
         if a.sinir:
             satirlar = satirlar[:a.sinir]
         gorev = a.gorev + (GRUP_EK if a.grup > 1 else '')
-        for bas in range(0, len(satirlar), a.grup):
+        for bas in range(baslangic, len(satirlar), a.grup):
             parca = satirlar[bas:bas + a.grup]
-            if bas and a.bekle:
+            if bas > baslangic and a.bekle:
                 time.sleep(a.bekle)
             if a.grup > 1:
                 cevap, u = cagir(gorev, '\n'.join(f'{i}. {x}' for i, x in enumerate(parca, 1)), len(parca))
@@ -434,6 +461,7 @@ def main():
     g.add_argument('--bekle', type=float, default=0, help='istekler arası saniye (kota sınırı)')
     g.add_argument('--max-token', type=int, default=1024)
     g.add_argument('--cikti', help='çıktı dosyası; yoksa ekrana')
+    g.add_argument('--devam', action='store_true', help='--satir --cikti ile: çıktı dosyasında yazılmış satırları atla, kaldığı yerden sürdür')
     g.add_argument('--gizli-yok', action='store_true', help='gizli veri uyarısını, veri gizli değilse geç')
     g.add_argument('--url', help='saglayicilar.json dışında OpenAI uyumlu bir adres')
     g.add_argument('--anahtar-degiskeni', help='--url ile: anahtarın bulunduğu ortam değişkeninin adı')

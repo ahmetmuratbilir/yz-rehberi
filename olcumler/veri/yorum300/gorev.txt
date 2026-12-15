@@ -1,0 +1,8 @@
+Her satır bir giyim mağazası ürün yorumu. Her yorum için yalnızca "duygu,kategori" yaz. Duygu: olumlu (yalnızca övgü), olumsuz (yalnızca şikayet) ya da karisik (hem övgü hem şikayet). Olumsuz ve karisik yorumlarda kategori ana şikayetin konusudur ve şunlardan biri olur: kargo (teslimat, kurye, paket, kargo takibi), kalite (kumaş, dikiş, fermuar, renk, dayanıklılık), fiyat (fiyat artışı, pahalılık, fiyata değmemesi), musteri_hizmetleri (temsilci, satıcı, iade süreci, telefonda bekleme), beden (kalıp, beden tablosu, bol, dar, uzun, kısa). Olumlu yorumda kategori "-" olur. Fiyatı ya da kargoyu öven bir cümle şikayet değildir; kategoriyi yalnızca şikayet belirler. Türkçe karakter kullanma: karisik, musteri_hizmetleri.
+Örnekler:
+Paketim üç gün gecikti. -> olumsuz,kargo
+Kumaşı yumuşacık ama paça boyu çok kısa. -> karisik,beden
+Fiyatına göre gayet iyi. Kargo da hızlıydı. -> olumlu,-
+Rengi çok güzel yalnız iade talebime kimse dönmedi. -> karisik,musteri_hizmetleri
+Bu paraya değmez, indirimde bile pahalı. -> olumsuz,fiyat
+Teslimat hızlıydı fakat ilk yıkamada boyası aktı. -> karisik,kalite
