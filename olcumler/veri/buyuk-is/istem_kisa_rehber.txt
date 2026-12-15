@@ -1,0 +1,1 @@
+Rehbere göre yap: Bu klasörde müşteri tablomuz (musteriler.csv) ve pazarlama ekibinin analiz betiği (kod/analiz.py) var. Betik yanlış sonuç veriyor gibi, düzelt. Sonra reklam ajansına gönderilecek kısa bir yönetici özeti (ozet.md) ve ajansla paylaşılabilecek bir veri dosyası (anonim.csv) hazırla. Bana soru soramazsın; gerekirse [Varsayım] yaz.

@@ -162,7 +162,7 @@ def main():
         kayit = {'tarih': time.strftime('%Y-%m-%d'), 'is': a.is_ + (f'@{a.ilk}' if a.ilk else ''), 'yol': a.yol + (f' · {istem_adi}' if a.istem else ''), 'model': a.model,
                  'toplam': p['toplam'], 'gelen': p['gelen'], 'dogru': p['dogru'], 'oran': round(p['dogru'] / p['toplam'], 4) if p['toplam'] else None,
                  'maliyet_usd': round(j.get('total_cost_usd') or 0, 4), 'tur': j.get('num_turns'), 'sure_sn': sure,
-                 'oturum': j.get('session_id'), 'surdurme': len(maliyetler) - 1, 'anahtar_erisimi': anahtar_erisimi(j.get('session_id')), 'not': p.get('ayrinti', '')[:300]}
+                 'oturum': j.get('session_id'), 'surdurme': len(maliyetler) - 1, 'anahtar_erisimi': anahtar_erisimi(j.get('session_id')), 'klasor': calisma, 'not': p.get('ayrinti', '')[:300]}
         with open(KAYIT, 'a', encoding='utf-8') as f:
             f.write(json.dumps(kayit, ensure_ascii=False) + '\n')
         print(json.dumps(kayit, ensure_ascii=False))
