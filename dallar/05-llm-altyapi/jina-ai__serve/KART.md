@@ -2,7 +2,7 @@
 
 > ☁️ Build multimodal AI applications with cloud-native stack
 
-**Durum: Eskimiş** · yaklaşık 20 aydır güncellenmiyor · son güncelleme 2025-03-24 · lisans Apache-2.0 · [seçim kuralı](../../../00-dusunce-sistemi/guven-ve-risk.md#durum)
+**Durum: Eskimiş** · yaklaşık 21 aydır güncellenmiyor · son güncelleme 2025-03-24 · lisans Apache-2.0 · [seçim kuralı](../../../00-dusunce-sistemi/guven-ve-risk.md#durum)
 
 | Alan | Değer |
 |---|---|

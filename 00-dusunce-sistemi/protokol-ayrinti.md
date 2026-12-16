@@ -23,8 +23,8 @@
 
 **Ucuz model bu işi görür mü? Kararı sen verirsin:**
 1. İşin türünü ve gereken en düşük seviyeyi `model-haritasi.md` §3 tablosundan bul. Arama, benzerlik ve kümeleme işleri sohbet modeline değil, gömme modeline gider.
-2. Kuralı tek cümleyle yazabiliyorsan ve sonucu ucuza kontrol edebiliyorsan aday modele bir **pilot** gönder: 5 öğe.
-3. Pilotu kendin kontrol et. 5'te 5 doğruysa kalanını gönder. Hata varsa prompt'u bir kez düzelt ve pilotu yinele. Yine hata çıkarsa bir üst seviyeye geç ya da işi kendin yap.
+2. Kuralı tek cümleyle yazabiliyorsan ve sonucu ucuza kontrol edebiliyorsan aday modele bir **pilot** gönder: 20 öğelik bir grup (`devret.py --grup 20 --sinir 20`).
+3. Pilotu kendin kontrol et. Hata yoksa kalanını gönder ve sonuçtan rastgele 10 öğeyi `orneklem.py` ile kendin denetle (10'da 2 ya da daha fazla hata: işi kendin yap). Hata varsa prompt'u bir kez düzelt ve pilotu yinele. Yine hata çıkarsa bir üst seviyeye geç ya da işi kendin yap.
 
 Planda her devir için yaz: hangi model, pilot sonucu, neden yeterli. Devir paketi ve dört devir sorusu: `00-dusunce-sistemi/gorev-dagitimi.md`.
 

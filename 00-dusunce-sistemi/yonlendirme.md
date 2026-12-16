@@ -1,6 +1,6 @@
 # Yönlendirme: hangi iş, hangi görev kartı?
 
-> Otomatik üretilir (`python -I araclar/arsivle.py kartlar`, 2026-12-11). Elle düzenleme; kartları `dallar/<dal>/GOREVLER.md` içinde düzenle.
+> Otomatik üretilir (`python -I araclar/arsivle.py kartlar`, 2026-12-16). Elle düzenleme; kartları `dallar/<dal>/GOREVLER.md` içinde düzenle.
 
 **Nasıl kullanılır?**
 
@@ -33,7 +33,7 @@
 | Kart | Boy | Tetikleyiciler |
 |---|---|---|
 | [03.1 · Yeni bir projeye YZ kurulumu](../dallar/03-yz-ile-yazilim/GOREVLER.md#k03-1) | S | yeni proje, claude code kurulumu, proje başlat, claude.md yaz, init, projeye kit kur |
-| [03.2 · Özellik eklemek ya da hata düzeltmek](../dallar/03-yz-ile-yazilim/GOREVLER.md#k03-2) | M | özellik ekle, bug, hata var, düzelt, çalışmıyor, refactor, kodu değiştir |
+| [03.2 · Özellik eklemek ya da hata düzeltmek](../dallar/03-yz-ile-yazilim/GOREVLER.md#k03-2) | M | özellik ekle, bug, hata var, düzelt, çalışmıyor, refactor, kodu değiştir, er diyagramı, veritabanı şeması, şema tasarla, tablo bağlantısı, migration, sql şeması |
 | [03.3 · Büyük bir kod tabanını anlamak](../dallar/03-yz-ile-yazilim/GOREVLER.md#k03-3) | M | bu proje nasıl çalışıyor, mimari, kod haritası, nereden başlamalıyım, codebase, kodu anlat, bu kodu anla, kod ne yapıyor |
 | [03.4 · Kütüphanenin güncel belgesiyle kod yazmak](../dallar/03-yz-ile-yazilim/GOREVLER.md#k03-4) | S | son sürüm, api değişti, kütüphane belgesi, deprecated, bu fonksiyon yok, sürüm farkı |
 | [03.5 · Claude Code'da token harcamasını düşürmek](../dallar/03-yz-ile-yazilim/GOREVLER.md#k03-5) | S | limit doldu, çok token harcıyor, pahalı, bağlam doldu, context doldu, kotam bitti |

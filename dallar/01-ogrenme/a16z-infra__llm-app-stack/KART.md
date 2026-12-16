@@ -1,6 +1,6 @@
 # a16z-infra/llm-app-stack
 
-**Durum: Eskimiş** · yaklaşık 28 aydır güncellenmiyor · son güncelleme 2024-07-26 · lisans yok · [seçim kuralı](../../../00-dusunce-sistemi/guven-ve-risk.md#durum)
+**Durum: Eskimiş** · yaklaşık 29 aydır güncellenmiyor · son güncelleme 2024-07-26 · lisans yok · [seçim kuralı](../../../00-dusunce-sistemi/guven-ve-risk.md#durum)
 
 | Alan | Değer |
 |---|---|

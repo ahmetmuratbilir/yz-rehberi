@@ -80,6 +80,7 @@ Güncel model listesi, kotalar ve anahtar durumu: `python -I araclar/devret.py l
 | cloudflare | Metin, görsel, ses ve gömme modelleri tek hesapta; günde 10.000 Neuron | 6 | 256K | Audio, Embeddings, Image, Multimodal, Text, Vision | [Doğrulanamadı] |
 | nvidia | 100'den fazla model; gömme ve konuşma modelleri de var | 1 | 1M | Embeddings, Image, Speech, Text, Video | [Doğrulanamadı] |
 | ollama | Veri bilgisayardan çıkmaz: gizli veri için | — | — | — | Hayır: veri bilgisayardan çıkmaz |
+| cohere | Gömme (embed) ve yeniden sıralama (rerank) modelleri; çok dilli arama ve RAG için | 11 | 256K | Image, Text, Text (reasoning) | [Doğrulanamadı] deneme (trial) anahtarı şartlarını kontrol et |
 
 <!-- SAGLAYICILAR:SON -->
 

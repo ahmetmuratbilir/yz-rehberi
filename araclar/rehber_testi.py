@@ -70,15 +70,21 @@ BUL_ISTEKLER = [
     ('ses dosyalarından konuşmacı metnini çıkar', {'08.3'}),
     ("müşteri yorumlarından oluşan csv'yi analiz edip grafikle", {'11.4'}),
     ('40 müşteri yorumunu etiketle, dış ajansla paylaşılacak kopyada kişisel veriler maskelensin, yöneticiye rapor yaz', {'10.5', '11.4'}),
+    ("ER diyagramındaki tablo bağlantılarını netleştir, veritabanı şemasını PostgreSQL'de dene", {'03.2'}),
 ]
 
 
 def kelimeler(metin):
     metin = metin.replace('İ', 'i').replace('I', 'ı').lower()
-    return [k for k in re.split(r"[^a-zçğıöşü0-9]+", metin) if len(k) >= 3]
+    return [k for k in re.split(r"[^a-zçğıöşü0-9]+", metin) if len(k) >= 3 or k in KISA]
+
+
+KISA = {'er', 'db', 'ui', 'ux', 'ml', 'cv', 'qa', 'yz', 'ai', '3b', '3d'}  # anlamlı 2 harfli terimler
 
 
 def eslesir(a, b):
+    if len(a) < 3 or len(b) < 3:
+        return a == b  # kısa terim yalnızca tam eşleşir; "er" "erken"e uymasın
     n = min(5, len(a), len(b))
     return a[:n] == b[:n]
 

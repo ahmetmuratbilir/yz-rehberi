@@ -23,7 +23,7 @@ Her kart bir işi baştan sona anlatır; YZ yalnızca eşleşen kartı okur. Rol
 <a id="k03-2"></a>
 ## 03.2 · Özellik eklemek ya da hata düzeltmek
 
-- **Tetikleyiciler:** özellik ekle, bug, hata var, düzelt, çalışmıyor, refactor, kodu değiştir
+- **Tetikleyiciler:** özellik ekle, bug, hata var, düzelt, çalışmıyor, refactor, kodu değiştir, er diyagramı, veritabanı şeması, şema tasarla, tablo bağlantısı, migration, sql şeması
 - **Boy:** M; çok dosyalı ya da mimari bir değişiklikse L
 - **Görev dağılımı:**
   - Okuyucu (Explore): İlgili dosyaları bulma.
@@ -35,6 +35,7 @@ Her kart bir işi baştan sona anlatır; YZ yalnızca eşleşen kartı okur. Rol
   3. Hatada önce sorunu yeniden üret: başarısız bir test yaz, sonra düzelt.
   4. Değişikliği küçük tut; ilgisiz dosyalara dokunma.
   5. Testleri çalıştır. Geçmiyorsa bunu açıkça söyle.
+  6. Veri modeli değişiyorsa şemayı gerçek veritabanında kur, duman testi yaz ve diyagramı elle değil şemadan üret.
 - **Araçlar:** [obra/superpowers](./obra__superpowers/KART.md) · kuruluysa `tdd` ve `diagnosing-bugs` skill'leri
 - **Çıktı:** Değişen dosyalar, test sonucu ve kalan risk.
 - **Kontrol:** Test önce kırmızı, sonra yeşil mi oldu? Kullanıcı istemeden commit yapılmadı mı?
