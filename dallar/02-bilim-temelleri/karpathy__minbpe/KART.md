@@ -2,7 +2,7 @@
 
 > Minimal, clean code for the Byte Pair Encoding (BPE) algorithm commonly used in LLM tokenization.
 
-**Durum: Eskimiş** · yaklaşık 29 aydır güncellenmiyor · son güncelleme 2024-07-01 · lisans MIT · [seçim kuralı](../../../00-dusunce-sistemi/guven-ve-risk.md#durum)
+**Durum: Eskimiş** · yaklaşık 30 aydır güncellenmiyor · son güncelleme 2024-07-01 · lisans MIT · [seçim kuralı](../../../00-dusunce-sistemi/guven-ve-risk.md#durum)
 
 | Alan | Değer |
 |---|---|

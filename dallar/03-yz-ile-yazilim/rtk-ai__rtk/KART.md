@@ -2,7 +2,14 @@
 
 > CLI proxy that reduces LLM token consumption by 60-90% on common dev commands. Single Rust binary, zero dependencies
 
-**Durum: Önerilir** · 7 ölçütlü testte önerildi (4.0) · son güncelleme 2026-11-25 · lisans Apache-2.0 · [seçim kuralı](../../../00-dusunce-sistemi/guven-ve-risk.md#durum)
+**Durum: Dikkatli** · ölçümde kusur: rtk log bilgi kaybediyor; yalnızca git ve pytest komutlarında kullan (sentetik ölçüm 2026-12-16) · son güncelleme 2026-11-25 · lisans Apache-2.0 · [seçim kuralı](../../../00-dusunce-sistemi/guven-ve-risk.md#durum)
+
+**Ölçüm (sentetik, 2026-12-16):** git status/log/diff ve pytest çıktısında %25–78 kısalma, bilgi kaybı yok; rtk log aynı türden 3 hata satırını birleştirip 3 hata kodundan 2'sini kaybetti (2 koşuda da)
+
+**Bilinen tuzaklar (ölçümde bulundu):**
+- `rtk log` hata ayıklamada kullanılmaz: kodu farklı hata satırlarını tek satıra indirir
+- Windows'ta rg yoksa `rtk grep` çıktıyı hiç kısaltmaz
+- `rtk init` Claude ayarlarına kanca yazar; ayrı onay ister
 
 | Alan | Değer |
 |---|---|

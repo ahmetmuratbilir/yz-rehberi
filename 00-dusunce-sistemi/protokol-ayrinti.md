@@ -39,6 +39,6 @@ Planda her devir için yaz: hangi model, pilot sonucu, neden yeterli. Devir pake
 1. KART'ın "Hızlı kullanım" ve "README başlıkları" bölümleri.
 2. `belgeler/` içinde tek bir dosya.
 3. `kaynak/` doluysa yalnızca gereken dosya. `kod/` klasörleri izin kuralıyla kapalıdır; kullanıcı açıkça izin verirse okunur.
-4. `kaynak/` boşsa, repo Karantina değilse ve kabuk varsa kodu indir: `& "<kök>\araclar\guncelle.ps1" -Cek sahip/repo` (Windows PowerShell). Başka sistemde: KART'ın "Nasıl kullanılır?" bölümündeki `git submodule` komutu.
+4. Paket ya da model kurmadan önce `python -I <kök>/araclar/kurulum_kapisi.py` çalıştır; `DUR` derse kurma. Kurarken `pip --no-cache-dir` kullan, iş bitince indirilenleri sil. `kaynak/` boşsa, repo Karantina değilse ve kabuk varsa kodu indir: `& "<kök>\araclar\guncelle.ps1" -Cek sahip/repo` (Windows PowerShell). Başka sistemde: KART'ın "Nasıl kullanılır?" bölümündeki `git submodule` komutu.
 5. İndiremezsen kullanıcıya şunu yaz: "Bu iş için **sahip/repo** gerekli (Durum: …). İndiremedim: <neden>. Şu komutla indir: `…` ya da şu adrese bak: https://github.com/sahip/repo. Onsuz devam edersem <ne eksik kalır>."
 6. Arşivde uygun repo yoksa bunu açıkça söyle. Dışarıdan bir aday önerirsen [Doğrulanamadı] diye etiketle ve kurmadan önce kart 10.4'ü uygula.

@@ -2,7 +2,7 @@
 
 > 《动手学深度学习》：面向中文读者、能运行、可讨论。中英文版被70多个国家的500多所大学用于教学。
 
-**Durum: Eskimiş** · yaklaşık 28 aydır güncellenmiyor · son güncelleme 2024-07-30 · lisans Apache-2.0 · [seçim kuralı](../../../00-dusunce-sistemi/guven-ve-risk.md#durum)
+**Durum: Eskimiş** · yaklaşık 29 aydır güncellenmiyor · son güncelleme 2024-07-30 · lisans Apache-2.0 · [seçim kuralı](../../../00-dusunce-sistemi/guven-ve-risk.md#durum)
 
 | Alan | Değer |
 |---|---|

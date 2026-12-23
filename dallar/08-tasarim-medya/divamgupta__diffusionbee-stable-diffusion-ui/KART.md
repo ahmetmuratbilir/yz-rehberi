@@ -2,7 +2,7 @@
 
 > Diffusion Bee is the easiest way to run Stable Diffusion locally on your M1 Mac. Comes with a one-click installer. No dependencies or technical knowledge needed.
 
-**Durum: Eskimiş** · yaklaşık 25 aydır güncellenmiyor · son güncelleme 2024-10-30 · lisans AGPL-3.0 · [seçim kuralı](../../../00-dusunce-sistemi/guven-ve-risk.md#durum)
+**Durum: Eskimiş** · yaklaşık 26 aydır güncellenmiyor · son güncelleme 2024-10-30 · lisans AGPL-3.0 · [seçim kuralı](../../../00-dusunce-sistemi/guven-ve-risk.md#durum)
 
 | Alan | Değer |
 |---|---|

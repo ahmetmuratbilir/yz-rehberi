@@ -1,6 +1,6 @@
 # yz-workbench rehber paketi (claude.ai Projesi için)
 
-> Otomatik üretilir (`.\araclar\guncelle.ps1 -Kartlar`, 2026-12-16). Bu dosyayı claude.ai'de bir Projenin bilgi alanına yükle.
+> Otomatik üretilir (`.\araclar\guncelle.ps1 -Kartlar`, 2026-12-23). Bu dosyayı claude.ai'de bir Projenin bilgi alanına yükle.
 > Proje talimatına şunu yaz: "Her işte bu paketteki protokolü uygula; eşleşen görev kartını bul ve adımlarını izle."
 > Sohbette betik ve alt ajan yoktur: Okuyucu ve Ücretsiz API rollerini kullanıcı elle yapar (devir paketi).
 > Protokolde dosya yolu geçen yerlerde ilgili bölüm bu dosyanın içindedir.
@@ -111,7 +111,7 @@ Planda her devir için yaz: hangi model, pilot sonucu, neden yeterli. Devir pake
 1. KART'ın "Hızlı kullanım" ve "README başlıkları" bölümleri.
 2. `belgeler/` içinde tek bir dosya.
 3. `kaynak/` doluysa yalnızca gereken dosya. `kod/` klasörleri izin kuralıyla kapalıdır; kullanıcı açıkça izin verirse okunur.
-4. `kaynak/` boşsa, repo Karantina değilse ve kabuk varsa kodu indir: `& "<kök>\araclar\guncelle.ps1" -Cek sahip/repo` (Windows PowerShell). Başka sistemde: KART'ın "Nasıl kullanılır?" bölümündeki `git submodule` komutu.
+4. Paket ya da model kurmadan önce `python -I <kök>/araclar/kurulum_kapisi.py` çalıştır; `DUR` derse kurma. Kurarken `pip --no-cache-dir` kullan, iş bitince indirilenleri sil. `kaynak/` boşsa, repo Karantina değilse ve kabuk varsa kodu indir: `& "<kök>\araclar\guncelle.ps1" -Cek sahip/repo` (Windows PowerShell). Başka sistemde: KART'ın "Nasıl kullanılır?" bölümündeki `git submodule` komutu.
 5. İndiremezsen kullanıcıya şunu yaz: "Bu iş için **sahip/repo** gerekli (Durum: …). İndiremedim: <neden>. Şu komutla indir: `…` ya da şu adrese bak: https://github.com/sahip/repo. Onsuz devam edersem <ne eksik kalır>."
 6. Arşivde uygun repo yoksa bunu açıkça söyle. Dışarıdan bir aday önerirsen [Doğrulanamadı] diye etiketle ve kurmadan önce kart 10.4'ü uygula.
 
@@ -1023,7 +1023,7 @@ Güncel model listesi, kotalar ve anahtar durumu: `python -I araclar/devret.py l
   - Ücretsiz API: Kayıt gizli değilse özet taslağı.
 - **Adımlar:**
   1. Kayıt gizli mi? Gizliyse yalnızca yerelde whisper kullan.
-  2. Model boyunu seç: büyük model daha doğru, küçük model daha hızlıdır.
+  2. Model boyunu seç: büyük model daha doğru, küçük model daha hızlıdır. CPU'da geçici şampiyon faster-whisper small (aynı whisper ağırlıkları, torch gerektirmez; sentetik ölçüm 16 Ara 2026, kelime hatası %8,6–16,6). openai/whisper bu ölçümde koşulmadı.
   3. Konuşmacı adlarını ve terimleri düzelt.
   4. Özet ya da karar listesi çıkar.
 - **Araçlar:** openai/whisper

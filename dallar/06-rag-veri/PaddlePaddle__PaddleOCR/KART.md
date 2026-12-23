@@ -4,6 +4,12 @@
 
 **Durum: Önerilir** · çekirdek (★): bu dalda ilk bakılacaklardan · son güncelleme 2026-09-16 · lisans Apache-2.0 · [seçim kuralı](../../../00-dusunce-sistemi/guven-ve-risk.md#durum)
 
+**Ölçüm (sentetik, 2026-12-16):** Türkçe (lang=tr, PP-OCRv6) 12 görüntüde karakter hatası %1,8–2,1; hatalar ı/i, Ğ ve büyük İ'de. Görüntüyü kendisi okuyan ana model %0 aldı; PaddleOCR gizli belge ya da yüzlerce sayfa için yedek
+
+**Bilinen tuzaklar (ölçümde bulundu):**
+- Windows CPU'da `enable_mkldnn=False` vermeden NotImplementedError verir
+- Kurulum yaklaşık 1,2 GB; aynı modellerin ONNX sürümü RapidOCR'un varsayılan modeli Türkçe harf bilmez
+
 | Alan | Değer |
 |---|---|
 | Bağlantı | https://github.com/PaddlePaddle/PaddleOCR |

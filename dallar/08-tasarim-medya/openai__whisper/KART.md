@@ -4,6 +4,11 @@
 
 **Durum: Önerilir** · çekirdek (★): bu dalda ilk bakılacaklardan · son güncelleme 2026-08-31 · lisans MIT · [seçim kuralı](../../../00-dusunce-sistemi/guven-ve-risk.md#durum)
 
+**Ölçüm (sentetik, 2026-12-16):** ölçülmedi (torch ~1 GB, disk yetmedi). Aynı ağırlıkların CTranslate2 sürümü faster-whisper small, 10 sentetik Türkçe seste kelime hatası %8,6–16,6 ile kart 08.3'ün geçici şampiyonu
+
+**Bilinen tuzaklar (ölçümde bulundu):**
+- Sayılar yanlış yazılabilir (619 → 'altı 119'); kart 08.3'ün Kontrol satırını mutlaka uygula
+
 | Alan | Değer |
 |---|---|
 | Bağlantı | https://github.com/openai/whisper |

@@ -57,7 +57,7 @@ Bu daldaki araçların çoğu 7 ölçütle puanlandı: [rehber/repo-degerlendirm
 |---|---|---|---|---|---|---|---|---|
 | ★ | [obra/superpowers](./obra__superpowers/KART.md) | Önerilir | skill | B | tam | MIT | 326.619 | An agentic skills framework & software development methodology that works. |
 | ★ | [Graphify-Labs/graphify](./Graphify-Labs__graphify/KART.md) | Önerilir | skill | B | tam | Apache-2.0 | 153.390 | Turn any codebase, with its docs, SQL schemas, configs, and PDFs, into a queryable knowledge graph. A /graphif |
-| ★ | [rtk-ai/rtk](./rtk-ai__rtk/KART.md) | Önerilir | arac | B | tam | Apache-2.0 | 87.848 | CLI proxy that reduces LLM token consumption by 60-90% on common dev commands. Single Rust binary, zero depend |
+| ★ | [rtk-ai/rtk](./rtk-ai__rtk/KART.md) | Dikkatli | arac | B | tam | Apache-2.0 | 87.848 | CLI proxy that reduces LLM token consumption by 60-90% on common dev commands. Single Rust binary, zero depend |
 | ★ | [colbymchenry/codegraph](./colbymchenry__codegraph/KART.md) | Önerilir | skill | B | belge | MIT | 78.708 | Pre-indexed code knowledge graph, auto syncs on code changes, for Claude Code, Codex, Gemini, Cursor, OpenCode |
 | ★ | [upstash/context7](./upstash__context7/KART.md) | Önerilir | skill | B | belge | MIT | 65.471 | Context7 Platform -- Up-to-date docs for AI agents |
 | ★ | [jarrodwatts/claude-hud](./jarrodwatts__claude-hud/KART.md) | Önerilir | skill | A | tam | MIT | 29.302 | A Claude Code plugin that shows what's happening - context usage, active tools, running agents, and todo progr |

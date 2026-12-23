@@ -51,7 +51,7 @@ Her kart bir işi baştan sona anlatır; YZ yalnızca eşleşen kartı okur. Rol
   - Ücretsiz API: Kayıt gizli değilse özet taslağı.
 - **Adımlar:**
   1. Kayıt gizli mi? Gizliyse yalnızca yerelde whisper kullan.
-  2. Model boyunu seç: büyük model daha doğru, küçük model daha hızlıdır.
+  2. Model boyunu seç: büyük model daha doğru, küçük model daha hızlıdır. CPU'da geçici şampiyon faster-whisper small (aynı whisper ağırlıkları, torch gerektirmez; sentetik ölçüm 16 Ara 2026, kelime hatası %8,6–16,6). openai/whisper bu ölçümde koşulmadı.
   3. Konuşmacı adlarını ve terimleri düzelt.
   4. Özet ya da karar listesi çıkar.
 - **Araçlar:** [openai/whisper](./openai__whisper/KART.md)

@@ -1,6 +1,6 @@
 # Yönlendirme: hangi iş, hangi görev kartı?
 
-> Otomatik üretilir (`python -I araclar/arsivle.py kartlar`, 2026-12-16). Elle düzenleme; kartları `dallar/<dal>/GOREVLER.md` içinde düzenle.
+> Otomatik üretilir (`python -I araclar/arsivle.py kartlar`, 2026-12-23). Elle düzenleme; kartları `dallar/<dal>/GOREVLER.md` içinde düzenle.
 
 **Nasıl kullanılır?**
 

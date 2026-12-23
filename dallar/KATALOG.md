@@ -1,8 +1,18 @@
 # Repo kataloğu
 
-223 repo · otomatik üretildi (2026-11-29) · kaynak: `repolar.json`
+223 repo · otomatik üretildi (2026-12-23) · kaynak: `repolar.json`
 
 ★ çekirdek (önce buna bak) · ⚠ riskli ya da lisanssız (yalnızca bağlantı) · Halka: A global, B projeye kurulur, C raf · Arşiv: tam = kodun tamamı, belge = yalnızca belgeler, submodul = yalnızca bağlantı · Durum: [seçim kuralı](../00-dusunce-sistemi/guven-ve-risk.md#durum)
+
+## Ölçülen repolar
+
+Kaynak: `olcumler/repo-olcum.json`. Ölçüm Durum'u yalnızca düşürür.
+
+| Repo | Durum | Ölçüm |
+|---|---|---|
+| [rtk-ai/rtk](03-yz-ile-yazilim/rtk-ai__rtk/KART.md) | Dikkatli | (sentetik) 2026-12-16: git status/log/diff ve pytest çıktısında %25–78 kısalma, bilgi kaybı yok; rtk log aynı türden 3 hata satırını birleştirip 3 hata kodundan 2'sini kaybetti (2 koşuda da) |
+| [PaddlePaddle/PaddleOCR](06-rag-veri/PaddlePaddle__PaddleOCR/KART.md) | Önerilir | (sentetik) 2026-12-16: Türkçe (lang=tr, PP-OCRv6) 12 görüntüde karakter hatası %1,8–2,1; hatalar ı/i, Ğ ve büyük İ'de. Görüntüyü kendisi okuyan ana model %0 aldı; PaddleOCR gizli belge ya da yüzlerce sayfa için yedek |
+| [openai/whisper](08-tasarim-medya/openai__whisper/KART.md) | Önerilir | (sentetik) 2026-12-16: ölçülmedi (torch ~1 GB, disk yetmedi). Aynı ağırlıkların CTranslate2 sürümü faster-whisper small, 10 sentetik Türkçe seste kelime hatası %8,6–16,6 ile kart 08.3'ün geçici şampiyonu |
 
 ## [01 · Öğrenme](01-ogrenme/README.md) · 29 repo
 
@@ -68,7 +78,7 @@
 |---|---|---|---|---|---|---|---|---|
 | ★ | [obra/superpowers](./03-yz-ile-yazilim/obra__superpowers/KART.md) | Önerilir | skill | B | tam | MIT | 326.619 | An agentic skills framework & software development methodology that works. |
 | ★ | [Graphify-Labs/graphify](./03-yz-ile-yazilim/Graphify-Labs__graphify/KART.md) | Önerilir | skill | B | tam | Apache-2.0 | 153.390 | Turn any codebase, with its docs, SQL schemas, configs, and PDFs, into a queryable knowledge graph. A /graphif |
-| ★ | [rtk-ai/rtk](./03-yz-ile-yazilim/rtk-ai__rtk/KART.md) | Önerilir | arac | B | tam | Apache-2.0 | 87.848 | CLI proxy that reduces LLM token consumption by 60-90% on common dev commands. Single Rust binary, zero depend |
+| ★ | [rtk-ai/rtk](./03-yz-ile-yazilim/rtk-ai__rtk/KART.md) | Dikkatli | arac | B | tam | Apache-2.0 | 87.848 | CLI proxy that reduces LLM token consumption by 60-90% on common dev commands. Single Rust binary, zero depend |
 | ★ | [colbymchenry/codegraph](./03-yz-ile-yazilim/colbymchenry__codegraph/KART.md) | Önerilir | skill | B | belge | MIT | 78.708 | Pre-indexed code knowledge graph, auto syncs on code changes, for Claude Code, Codex, Gemini, Cursor, OpenCode |
 | ★ | [upstash/context7](./03-yz-ile-yazilim/upstash__context7/KART.md) | Önerilir | skill | B | belge | MIT | 65.471 | Context7 Platform -- Up-to-date docs for AI agents |
 | ★ | [jarrodwatts/claude-hud](./03-yz-ile-yazilim/jarrodwatts__claude-hud/KART.md) | Önerilir | skill | A | tam | MIT | 29.302 | A Claude Code plugin that shows what's happening - context usage, active tools, running agents, and todo progr |

@@ -28,6 +28,16 @@ BELGE_ADET = 1500
 BUGUN = date.today().isoformat()
 KURULUR = {'skill', 'arac', 'kutuphane', 'platform'}
 DURUM_SIRA = ['Önerilir', 'Kullanılabilir', 'Dikkatli', 'Eskimiş', 'Karantina']
+_OLCUM = None
+
+
+def olcum(ad):
+    """olcumler/repo-olcum.json: repo ölçümlerinin tek kaynağı (Durum'u yalnızca düşürür)."""
+    global _OLCUM
+    if _OLCUM is None:
+        yol = os.path.join(KOK, 'olcumler', 'repo-olcum.json')
+        _OLCUM = json.load(open(yol, encoding='utf-8')) if os.path.exists(yol) else {}
+    return _OLCUM.get(ad)
 EKLENTI = os.path.join(KOK, 'eklenti', 'yz-rehber')
 KART_BAG = r'\]\(((?:\.\./[^/)]+/|\./)[^/)]+__[^/)]+)/KART\.md\)'
 
@@ -338,6 +348,14 @@ MOD_ADI = {'tam': 'Kod kopyası (`kod/`)', 'belge': 'Belge kopyası (`belgeler/`
 
 def durum(r):
     """Repo seçimi için durum etiketi ve gerekçesi. Kural: 00-dusunce-sistemi/guven-ve-risk.md#durum"""
+    et, neden = _durum_temel(r)
+    o = olcum(r['ad']) or {}
+    if o.get('dusur') in DURUM_SIRA and DURUM_SIRA.index(o['dusur']) > DURUM_SIRA.index(et):
+        et, neden = o['dusur'], f"{o.get('dusur_neden', 'ölçümde kusur')} ({'sentetik ' if o.get('sentetik') else ''}ölçüm {o['tarih']})"
+    return et, neden
+
+
+def _durum_temel(r):
     d = r.get('degerlendirme') or {}
     risk = r.get('risk') or ''
     yas = (date.fromisoformat(BUGUN) - date.fromisoformat(r['son_push'][:10])).days if r.get('son_push') else None
@@ -369,6 +387,11 @@ def kart_yaz(r):
     et, neden = durum(r)
     s += [f"**Durum: {et}** · {neden} · son güncelleme {r['son_push'] or '?'} · lisans {r['lisans'] or 'yok'} · "
           "[seçim kuralı](../../../00-dusunce-sistemi/guven-ve-risk.md#durum)", '']
+    o = olcum(r['ad'])
+    if o:
+        s += [f"**Ölçüm ({'sentetik, ' if o.get('sentetik') else ''}{o['tarih']}):** {o['sonuc']}", '']
+        if o.get('tuzaklar'):
+            s += ['**Bilinen tuzaklar (ölçümde bulundu):**'] + [f"- {t}" for t in o['tuzaklar']] + ['']
     satirlar = [
         ('Bağlantı', f"https://github.com/{r['ad']}"),
         ('Dal', f"[{r['dal']}](../README.md)"),
@@ -761,6 +784,15 @@ def katalog():
          '★ çekirdek (önce buna bak) · ⚠ riskli ya da lisanssız (yalnızca bağlantı) · Halka: A global, B projeye kurulur, C raf · '
          'Arşiv: tam = kodun tamamı, belge = yalnızca belgeler, submodul = yalnızca bağlantı · '
          'Durum: [seçim kuralı](../00-dusunce-sistemi/guven-ve-risk.md#durum)', '']
+    olculen = [r for r in m['repolar'] if olcum(r['ad'])]
+    if olculen:
+        s += ['## Ölçülen repolar', '', 'Kaynak: `olcumler/repo-olcum.json`. Ölçüm Durum\'u yalnızca düşürür.', '',
+              '| Repo | Durum | Ölçüm |', '|---|---|---|']
+        for r in olculen:
+            o = olcum(r['ad'])
+            s.append(f"| [{r['ad']}]({os.path.relpath(os.path.join(repo_yolu(r), 'KART.md'), os.path.join(KOK, 'dallar')).replace(chr(92), '/')}) | {durum(r)[0]} | "
+                     f"{'(sentetik) ' if o.get('sentetik') else ''}{o['tarih']}: {o['sonuc'].replace('|', '/')} |")
+        s.append('')
     for d in sorted({r['dal'] for r in m['repolar']}):
         grup = [r for r in m['repolar'] if r['dal'] == d]
         s += [f"## [{adlar.get(d, d)}]({d}/README.md) · {len(grup)} repo", ''] + tablo(grup, True, '.') + ['']
