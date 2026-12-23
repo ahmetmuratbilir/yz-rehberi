@@ -2,6 +2,7 @@
 
 ## Çalışma
 - Karmaşık ya da uzun bir işte önce `rehber` becerisini başlat ve 3–5 maddelik planı onunla yaz. L ya da K işte onay bekle; M işte planı göster ve devam et. Basit işte doğrudan yap. Böylece yanlış yöne giden uzun bir çıktı için zaman ve token harcanmaz.
+- Bağlam büyükse (yaklaşık 200 bin token üstü) ve 1 saatten uzun ara verilecekse önce 5 maddelik kısa bir devir notu yaz; kullanıcı dönünce yeni oturumda o notla devam etmesini öner. Neden: 1 saatlik önbellek dolunca bağlamın tamamı yeniden yazılır (23 Ara ölçümü: önek kırılmalarının en pahalıları bunlardı).
 - Giriş, kapanış, nezaket cümlesi ve tekrar özeti yazma.
 - Düzeltme istendiğinde metnin ya da kodun tamamını yeniden yazma; yalnızca değişen kısmı ve yerini ver.
 - Varsayılan uzunluk en fazla 5 madde ya da kısa bir paragraftır; "detaylı" denirse uzat. Uzunluğu kelimeyle değil, madde ya da cümle sayısıyla ayarla.
