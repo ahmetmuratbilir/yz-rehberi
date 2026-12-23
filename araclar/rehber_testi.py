@@ -6,7 +6,7 @@ Kullanım (repo kökünden):  python -I araclar/rehber_testi.py
 Yönlendirme testi sözcük eşleşmesiyle çalışır. Bir YZ anlam yakınlığıyla eşleştirdiği için bu test bir alt sınırdır:
 burada geçen istek YZ'de de büyük olasılıkla doğru karta gider. Kalan istek, tetikleyicilerin genişletilmesi gerektiğini gösterir.
 """
-import glob, os, re, sys
+import glob, json, os, re, sys
 
 KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(KOK, 'araclar'))
@@ -104,7 +104,7 @@ def puan(istek, kart):
 
 def baglantilari_denetle():
     dosyalar = ['AGENTS.md', 'CLAUDE.md', 'README.md', *glob.glob('00-dusunce-sistemi/*.md', root_dir=KOK),
-                *glob.glob('dallar/*/README.md', root_dir=KOK), *glob.glob('dallar/*/GOREVLER.md', root_dir=KOK),
+                'dallar/KATALOG.md', *glob.glob('dallar/*/README.md', root_dir=KOK), *glob.glob('dallar/*/GOREVLER.md', root_dir=KOK),
                 *glob.glob('dallar/*/*/KART.md', root_dir=KOK), *glob.glob('global/beceriler/*/SKILL.md', root_dir=KOK),
                 *glob.glob('eklenti/*/README.md', root_dir=KOK)]
     bozuk = []
@@ -150,6 +150,18 @@ def main():
         print('KALDI: kartta ya da rafta geçiyor ama repolar.json içinde yok', ad)
     sorun += len(yetim) + len(bilinmeyen)
     print(f"Hiyerarşi: {len(m['repolar'])} repo · {len(kartta)} kartta · {len(raf)} rafta · {len(yetim)} açıkta")
+
+    # Ölçüm kaynağı: her anahtar repolar.json'da olmalı, zorunlu alanlar dolu, dusur geçerli
+    with open(arsivle.OLCUM_YOL, encoding='utf-8') as f:
+        ham = {k: v for k, v in json.load(f).items() if not k.startswith('_')}
+    adlar = {r['ad'].lower() for r in m['repolar']}
+    olc_sorun = [f"{k}: repolar.json'da yok" for k in ham if k.lower() not in adlar]
+    olc_sorun += [f"{k}: eksik {a}" for k, v in ham.items() for a in arsivle.OLCUM_ALAN if not v.get(a)]
+    olc_sorun += [f"{k}: geçersiz dusur {v['dusur']}" for k, v in ham.items() if v.get('dusur') and v['dusur'] not in arsivle.DURUM_SIRA]
+    for x in olc_sorun:
+        print('KALDI: repo-olcum.json', x)
+    sorun += len(olc_sorun)
+    print(f"Ölçüm: {len(ham)} kayıt, {len(olc_sorun)} sorun")
 
     n, bozuk = baglantilari_denetle()
     for b in bozuk[:20]:

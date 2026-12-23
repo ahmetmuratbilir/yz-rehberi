@@ -30,7 +30,7 @@
 
 ## Değerlendirmemiz
 
-Henüz sınanmadı. Aşağıdakiler deponun kendi README beyanıdır [Doğrulanamadı]; kullanmadan önce lisansı ve son commit tarihini kontrol et.
+7 ölçütlü testte sınanmadı; ölçüm sonucu yukarıda. Aşağıdakiler deponun kendi README beyanıdır [Doğrulanamadı]; kullanmadan önce lisansı ve son commit tarihini kontrol et.
 
 ## Ne yapar? (README girişi)
 

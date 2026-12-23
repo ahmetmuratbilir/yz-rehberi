@@ -31,13 +31,38 @@ DURUM_SIRA = ['Önerilir', 'Kullanılabilir', 'Dikkatli', 'Eskimiş', 'Karantina
 _OLCUM = None
 
 
+OLCUM_YOL = os.path.join(KOK, 'olcumler', 'repo-olcum.json')
+OLCUM_ALAN = ('tarih', 'sonuc')
+
+
+def olcum_yukle():
+    """repo-olcum.json'u okur; anahtarlar küçük harfe çevrilir, eksik ya da hatalı kayıt uyarıyla atlanır."""
+    if not os.path.exists(OLCUM_YOL):
+        return {}
+    with open(OLCUM_YOL, encoding='utf-8') as f:
+        ham = json.load(f)
+    temiz = {}
+    for ad, o in ham.items():
+        if ad.startswith('_'):
+            continue
+        eksik = [k for k in OLCUM_ALAN if not o.get(k)]
+        if eksik:
+            print(f"UYARI repo-olcum.json {ad}: eksik alan {eksik}, atlandı", file=sys.stderr)
+            continue
+        if o.get('dusur') and o['dusur'] not in DURUM_SIRA:
+            print(f"UYARI repo-olcum.json {ad}: geçersiz dusur '{o['dusur']}', yok sayıldı", file=sys.stderr)
+            o = {k: v for k, v in o.items() if k != 'dusur'}
+        o = dict(o, sonuc=' '.join(str(o['sonuc']).split()), tuzaklar=[' '.join(str(t).split()) for t in o.get('tuzaklar') or []])
+        temiz[ad.lower()] = o
+    return temiz
+
+
+_OLCUM = olcum_yukle()  # modül yüklenirken bir kez; iş parçacıkları yalnızca okur
+
+
 def olcum(ad):
     """olcumler/repo-olcum.json: repo ölçümlerinin tek kaynağı (Durum'u yalnızca düşürür)."""
-    global _OLCUM
-    if _OLCUM is None:
-        yol = os.path.join(KOK, 'olcumler', 'repo-olcum.json')
-        _OLCUM = json.load(open(yol, encoding='utf-8')) if os.path.exists(yol) else {}
-    return _OLCUM.get(ad)
+    return _OLCUM.get(ad.lower())
 EKLENTI = os.path.join(KOK, 'eklenti', 'yz-rehber')
 KART_BAG = r'\]\(((?:\.\./[^/)]+/|\./)[^/)]+__[^/)]+)/KART\.md\)'
 
@@ -352,6 +377,8 @@ def durum(r):
     o = olcum(r['ad']) or {}
     if o.get('dusur') in DURUM_SIRA and DURUM_SIRA.index(o['dusur']) > DURUM_SIRA.index(et):
         et, neden = o['dusur'], f"{o.get('dusur_neden', 'ölçümde kusur')} ({'sentetik ' if o.get('sentetik') else ''}ölçüm {o['tarih']})"
+    elif o and neden.startswith('sınanmadı'):
+        neden = f"README beyanı; {'sentetik ' if o.get('sentetik') else ''}ölçüm var ({o['tarih']}), aşağıda"
     return et, neden
 
 
@@ -426,7 +453,7 @@ def kart_yaz(r):
     if d:
         s += [f"7 ölçütlü testte ortalama **{d['puan']}**, karar: **{d['karar']}**. Ayrıntı: [rehber/repo-degerlendirme.md](../../../rehber/repo-degerlendirme.md).", '']
     else:
-        s += ['Henüz sınanmadı. Aşağıdakiler deponun kendi README beyanıdır [Doğrulanamadı]; kullanmadan önce lisansı ve son commit tarihini kontrol et.', '']
+        s += [('7 ölçütlü testte sınanmadı; ölçüm sonucu yukarıda. ' if olcum(r['ad']) else 'Henüz sınanmadı. ') + 'Aşağıdakiler deponun kendi README beyanıdır [Doğrulanamadı]; kullanmadan önce lisansı ve son commit tarihini kontrol et.', '']
     if oz.get('giris'):
         s += ['## Ne yapar? (README girişi)', '', baglanti_sok(oz['giris']), '']
     s += gorev_bolumu(r)
@@ -1026,7 +1053,9 @@ def main():
     if a.komut == 'cek':
         return cek(m, a.secim, a.alt_sinir, a.repolar)
     if a.komut == 'kartlar':
-        return kartlar(m)
+        sonuc = kartlar(m)
+        katalog()  # ölçüm ve Durum KATALOG ile dal README'lerinde de güncel kalsın
+        return sonuc
     if a.komut == 'hepsi':
         secilen = [r for r in m['repolar'] if a.yeniden or not r.get('arsiv')]
         if a.repolar:

@@ -105,7 +105,7 @@ Planda her devir için yaz: hangi model, pilot sonucu, neden yeterli. Devir pake
 
 ### 3. Repo seçimi ve edinme merdiveni
 
-**Repo seçimi:** Kartta birden çok repo varsa her birinin `KART.md` dosyasının ilk 5 satırını oku ve **Durum** satırına göre seç: Önerilir → Kullanılabilir → Dikkatli → Eskimiş. Karantina etiketli repoyu yalnızca kullanıcı açıkça isterse kullan. Kartın **Araçlar** satırı ilk seçimdir; **Alternatifler** satırı, ilk seçim uymazsa bakılacak yedeklerdir.
+**Repo seçimi:** Kartta birden çok repo varsa her birinin `KART.md` dosyasının ilk 15 satırını (Durum, varsa Ölçüm ve Bilinen tuzaklar) oku ve **Durum** satırına göre seç; tuzakları uygula: Önerilir → Kullanılabilir → Dikkatli → Eskimiş. Karantina etiketli repoyu yalnızca kullanıcı açıkça isterse kullan. Kartın **Araçlar** satırı ilk seçimdir; **Alternatifler** satırı, ilk seçim uymazsa bakılacak yedeklerdir.
 
 **Edinme merdiveni:** Gereken bilgiye en alttaki basamaktan ulaş, yetmezse bir üste çık:
 1. KART'ın "Hızlı kullanım" ve "README başlıkları" bölümleri.
