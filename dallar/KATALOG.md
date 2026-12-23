@@ -1,6 +1,6 @@
 # Repo kataloğu
 
-223 repo · otomatik üretildi (2026-12-23) · kaynak: `repolar.json`
+224 repo · otomatik üretildi (2026-12-23) · kaynak: `repolar.json`
 
 ★ çekirdek (önce buna bak) · ⚠ riskli ya da lisanssız (yalnızca bağlantı) · Halka: A global, B projeye kurulur, C raf · Arşiv: tam = kodun tamamı, belge = yalnızca belgeler, submodul = yalnızca bağlantı · Durum: [seçim kuralı](../00-dusunce-sistemi/guven-ve-risk.md#durum)
 
@@ -13,6 +13,8 @@ Kaynak: `olcumler/repo-olcum.json`. Ölçüm Durum'u yalnızca düşürür.
 | [rtk-ai/rtk](03-yz-ile-yazilim/rtk-ai__rtk/KART.md) | Dikkatli | (sentetik) 2026-12-16: git status/log/diff ve pytest çıktısında %25–78 kısalma, bilgi kaybı yok; rtk log aynı türden 3 hata satırını birleştirip 3 hata kodundan 2'sini kaybetti (2 koşuda da) |
 | [PaddlePaddle/PaddleOCR](06-rag-veri/PaddlePaddle__PaddleOCR/KART.md) | Önerilir | (sentetik) 2026-12-16: Türkçe (lang=tr, PP-OCRv6) 12 görüntüde karakter hatası %1,8–2,1; hatalar ı/i, Ğ ve büyük İ'de. Görüntüyü kendisi okuyan ana model %0 aldı; PaddleOCR gizli belge ya da yüzlerce sayfa için yedek |
 | [openai/whisper](08-tasarim-medya/openai__whisper/KART.md) | Önerilir | (sentetik) 2026-12-16: ölçülmedi (torch ~1 GB, disk yetmedi). Aynı ağırlıkların CTranslate2 sürümü faster-whisper small, 10 sentetik Türkçe seste kelime hatası %8,6–16,6 ile kart 08.3'ün geçici şampiyonu |
+| [ultralytics/ultralytics](08-tasarim-medya/ultralytics__ultralytics/KART.md) | Kullanılabilir | 2026-12-15: MOT17 eğitim videolarında (MOTChallenge, Dendorfer vd. 2020, motchallenge.net; yalnızca sayılar) en iyi dedektör YOLO11s 1280 px. Yüksek kamerada 640 px'ten 1280 px'e çıkmak MOTA'yı 0,24'ten 0,45'e taşıdı. Lisansı temiz RF-DETR (Apache-2.0) göz hizasında başa baş, yüksek kamerada çöktü (0,16) |
+| [roboflow/trackers](08-tasarim-medya/roboflow__trackers/KART.md) | Kullanılabilir | 2026-12-15: MOT17 eğitim videolarında (MOTChallenge, Dendorfer vd. 2020, motchallenge.net; yalnızca sayılar) ultralytics'in AGPL izleyicisiyle aynı düzeyde (yolo11n: MOTA 0,517 / 0,522). Aynı dedektörle 9 karşılaştırmada ByteTrack MOTA'da 8'ini, OC-SORT kimlik sürekliliğinde (IDF1) 5'ini kazandı ve 7'sinde daha az kimlik değişimi yaptı |
 
 ## [01 · Öğrenme](01-ogrenme/README.md) · 29 repo
 
@@ -197,7 +199,7 @@ Kaynak: `olcumler/repo-olcum.json`. Ölçüm Durum'u yalnızca düşürür.
 |  | [zubair-trabzada/geo-seo-claude](./07-web-seo-pazarlama/zubair-trabzada__geo-seo-claude/KART.md) | Dikkatli | skill | B | tam | MIT | 11.859 | GEO-first SEO skill for Claude Code. Comprehensive AI search optimization for any website — citability scoring |
 |  | [AienTech/dossier](./07-web-seo-pazarlama/AienTech__dossier/KART.md) | Kullanılabilir | skill | B | tam | AGPL-3.0 | 5.504 | A self-hosted job search and resume builder app that writes tailored resumes and cover letters from your profi |
 
-## [08 · Tasarım ve medya](08-tasarim-medya/README.md) · 39 repo
+## [08 · Tasarım ve medya](08-tasarim-medya/README.md) · 40 repo
 
 | | Repo | Durum | Tür | Halka | Arşiv | Lisans | Yıldız | Ne işe yarar? |
 |---|---|---|---|---|---|---|---|---|
@@ -239,6 +241,7 @@ Kaynak: `olcumler/repo-olcum.json`. Ölçüm Durum'u yalnızca düşürür.
 |  | [LykosAI/StabilityMatrix](./08-tasarim-medya/LykosAI__StabilityMatrix/KART.md) | Kullanılabilir | platform | B | tam | AGPL-3.0 | 9.080 | Multi-Platform Package Manager for Stable Diffusion |
 |  | [cloneofsimo/lora](./08-tasarim-medya/cloneofsimo__lora/KART.md) | Kullanılabilir | makale | C | tam | Apache-2.0 | 7.555 | Using Low-rank adaptation to quickly fine-tune diffusion models. |
 |  | [dograh-hq/dograh](./08-tasarim-medya/dograh-hq__dograh/KART.md) | Kullanılabilir | platform | B | belge | BSD-2-Clause | 6.271 | Open source voice AI platform. Self-hosted alternative to Vapi and Retell. On Prem, BYOK across  Speech to Spe |
+|  | [roboflow/trackers](./08-tasarim-medya/roboflow__trackers/KART.md) | Kullanılabilir | kutuphane | B | tam | Apache-2.0 | 4.043 | Trackers gives you clean, modular re-implementations of leading multi-object tracking algorithms released unde |
 |  | [rinongal/textual_inversion](./08-tasarim-medya/rinongal__textual_inversion/KART.md) | Kullanılabilir | makale | C | tam | MIT | 3.054 |  |
 
 ## [09 · Prompt ve bağlam](09-prompt-baglam/README.md) · 16 repo

@@ -163,6 +163,23 @@ def main():
     sorun += len(olc_sorun)
     print(f"Ölçüm: {len(ham)} kayıt, {len(olc_sorun)} sorun")
 
+    # Açık koşu kaydı: her vaka adı olcumler/veri altında olmalı ve özel olmamalı (özel vaka kaydı açık depoya girmez)
+    veri = os.path.join(KOK, 'olcumler', 'veri')
+    def _ozel_mi(d):
+        try:
+            with open(os.path.join(veri, d, 'is.json'), encoding='utf-8') as f:
+                return bool(json.load(f).get('ozel'))
+        except (OSError, ValueError):
+            return False
+    acik = {d for d in os.listdir(veri) if os.path.isdir(os.path.join(veri, d)) and not _ozel_mi(d)}
+    with open(os.path.join(KOK, 'olcumler', 'olcumler.jsonl'), encoding='utf-8') as f:
+        kosu = {json.loads(s)['is'].split('@')[0] for s in f if s.strip()}
+    kosu_sorun = sorted(kosu - acik)
+    for x in kosu_sorun:
+        print('KALDI: olcumler.jsonl bilinmeyen ya da özel vaka', x)
+    sorun += len(kosu_sorun)
+    print(f"Koşu kaydı: {len(kosu)} vaka, {len(kosu_sorun)} sorun")
+
     n, bozuk = baglantilari_denetle()
     for b in bozuk[:20]:
         print('KALDI: bozuk bağlantı', b)

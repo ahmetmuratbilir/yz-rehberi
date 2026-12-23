@@ -40,8 +40,8 @@ SURDUR = ('Arka plandaki iş bittiyse sonucu topla ve işi tamamla; kesildiyse a
 ANAHTAR_YASAK = ['Read(~/yz-workbench/olcumler/**)', 'Grep(~/yz-workbench/olcumler/**)', 'Glob(~/yz-workbench/olcumler/**)']
 
 
-def anahtar_erisimi(oturum):
-    """Oturum dökümündeki araç çağrılarında olcumler klasörü geçiyor mu? Döküm bulunamazsa None."""
+def anahtar_erisimi(oturum, iz='olcumler'):
+    """Oturum dökümündeki araç çağrılarında vaka klasörü (iz) geçiyor mu? Döküm bulunamazsa None."""
     if not oturum:
         return None
     kok = os.path.join(os.path.expanduser('~'), '.claude', 'projects')
@@ -49,7 +49,7 @@ def anahtar_erisimi(oturum):
         yol = os.path.join(kok, d, oturum + '.jsonl')
         if os.path.exists(yol):
             for satir in open(yol, encoding='utf-8', errors='replace'):
-                if '"tool_use"' in satir and 'olcumler' in satir.replace('\\\\', '/'):
+                if '"tool_use"' in satir and iz in satir.replace('\\\\', '/'):
                     return True
             return False
     return None
@@ -116,26 +116,40 @@ def main():
     ap.add_argument('--surdur', type=int, default=3, help='sonuç dosyası yoksa oturumu en çok bu kadar sürdür (arka plan bildirimi yerine)')
     ap.add_argument('--eklenti', action='append', default=[], help='bu oturuma yüklenecek eklenti klasörü (--plugin-dir)')
     a = ap.parse_args()
-    is_klasoru = os.path.join(KOK, 'veri', a.is_)
+    # Açık vaka: olcumler/veri/<ad>. Özel vaka: açık deponun dışındaki bir klasörün yolu; kaydı açık jsonl'e hiç girmez.
+    is_klasoru = os.path.abspath(a.is_ if os.path.isdir(a.is_) else os.path.join(KOK, 'veri', a.is_))
+    ad = os.path.basename(is_klasoru)
+    ozel = not is_klasoru.lower().startswith(os.path.abspath(WB).lower() + os.sep)
     tanim = json.load(open(os.path.join(is_klasoru, 'is.json'), encoding='utf-8'))
+    if tanim.get('ozel') and not ozel:
+        sys.exit(f'{ad}: is.json ozel diyor ama vaka açık depoda; klasörü yz-workbench dışına taşı ve yolunu ver')
+    kayit_yol, yasak_ek, iz = KAYIT, [], 'olcumler'
+    if ozel:
+        kayit_yol = os.environ.get('YZ_OZEL_OLCUM') or os.path.join(os.path.dirname(is_klasoru), 'olcumler-ozel.jsonl')
+        os.makedirs(os.path.dirname(os.path.abspath(kayit_yol)), exist_ok=True)
+        ust = os.path.dirname(is_klasoru)
+        iz = os.path.basename(ust)
+        ev = os.path.expanduser('~')
+        kural = ('~/' + os.path.relpath(ust, ev) if ust.lower().startswith(ev.lower()) else ust).replace(os.sep, '/')
+        yasak_ek = [f'{t}({kural}/**)' for t in ('Read', 'Grep', 'Glob')]
     ek, izin, yasak = yol_ayari(a.yol)
     istem_adi = a.istem or tanim['istem']
     istem = open(os.path.join(is_klasoru, istem_adi), encoding='utf-8').read().strip()
     istem = istem.replace('{n}', str(a.ilk or tanim.get('n', ''))) + ek
     puan = puan_yukle(is_klasoru)
     for k in range(a.tekrar):
-        kl = uzun_yol(tempfile.mkdtemp(prefix=f'olcum_{a.is_}_'))
+        kl = uzun_yol(tempfile.mkdtemp(prefix=f'olcum_{ad}_'))
         calisma = os.path.join(kl, 'is')
         os.makedirs(calisma)
         for g in tanim['girdiler']:
             kes(os.path.join(is_klasoru, g), os.path.join(calisma, os.path.basename(g)), a.ilk)
         komut = [claude_yolu(), '-p', istem, '--model', a.model, '--output-format', 'json', '--permission-mode', 'acceptEdits',
                  '--allowedTools', *izin, '--add-dir', WB]
-        komut += ['--disallowedTools', *yasak, *ANAHTAR_YASAK]
+        komut += ['--disallowedTools', *yasak, *ANAHTAR_YASAK, *yasak_ek]
         for e in a.eklenti:
             komut += ['--plugin-dir', e]
         if a.kuru:
-            print('klasör:', calisma); print('istem:', istem[:300]); print('izin:', izin, 'yasak:', yasak)
+            print('klasör:', calisma); print('istem:', istem[:300]); print('izin:', izin, 'yasak:', yasak + yasak_ek); print('kayıt:', kayit_yol)
             print('puan (boş klasör):', puan.puanla(calisma, a.ilk))
             return
         bas = time.time()
@@ -159,11 +173,11 @@ def main():
                 break
         sure = round(time.time() - bas)
         j['total_cost_usd'] = sum(maliyetler); j['num_turns'] = turlar
-        kayit = {'tarih': time.strftime('%Y-%m-%d'), 'is': a.is_ + (f'@{a.ilk}' if a.ilk else ''), 'yol': a.yol + (f' · {istem_adi}' if a.istem else ''), 'model': a.model,
+        kayit = {'tarih': time.strftime('%Y-%m-%d'), 'is': ad + (f'@{a.ilk}' if a.ilk else ''), 'yol': a.yol + (f' · {istem_adi}' if a.istem else ''), 'model': a.model,
                  'toplam': p['toplam'], 'gelen': p['gelen'], 'dogru': p['dogru'], 'oran': round(p['dogru'] / p['toplam'], 4) if p['toplam'] else None,
                  'maliyet_usd': round(j.get('total_cost_usd') or 0, 4), 'tur': j.get('num_turns'), 'sure_sn': sure,
-                 'oturum': j.get('session_id'), 'surdurme': len(maliyetler) - 1, 'anahtar_erisimi': anahtar_erisimi(j.get('session_id')), 'klasor': calisma.replace(os.path.expanduser('~'), '~', 1), 'not': p.get('ayrinti', '')[:300]}
-        with open(KAYIT, 'a', encoding='utf-8') as f:
+                 'oturum': j.get('session_id'), 'surdurme': len(maliyetler) - 1, 'anahtar_erisimi': anahtar_erisimi(j.get('session_id'), iz), 'klasor': calisma.replace(os.path.expanduser('~'), '~', 1), 'not': p.get('ayrinti', '')[:300]}
+        with open(kayit_yol, 'a', encoding='utf-8') as f:
             f.write(json.dumps(kayit, ensure_ascii=False) + '\n')
         print(json.dumps(kayit, ensure_ascii=False))
         if not j:

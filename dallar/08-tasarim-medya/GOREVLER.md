@@ -78,7 +78,7 @@ Her kart bir işi baştan sona anlatır; YZ yalnızca eşleşen kartı okur. Rol
 <a id="k08-5"></a>
 ## 08.5 · Görüntüde nesne bulmak ve görüntü işlemek
 
-- **Tetikleyiciler:** nesne tespiti, nesneleri say, yolo, kamera görüntüsünde nesne, görüntü işleme yap, fotoğrafta nesne bul, opencv
+- **Tetikleyiciler:** nesne tespiti, nesneleri say, yolo, kamera görüntüsünde nesne, görüntü işleme yap, fotoğrafta nesne bul, opencv, nesne takibi, insan takibi, kişi sayımı videoda
 - **Boy:** M
 - **Görev dağılımı:**
   - Beyin: Yöntemi seçmek, kodu yazmak, sonucu kontrol etmek.
@@ -89,8 +89,9 @@ Her kart bir işi baştan sona anlatır; YZ yalnızca eşleşen kartı okur. Rol
   2. Kırpma, boyutlandırma ya da renk işiyse model gerekmez: OpenCV ya da [11.7](../11-gunluk-isler/GOREVLER.md#k11-7).
   3. Nesne bulmak için hazır bir YOLO modeliyle başla ve 10 görüntüde dene.
   4. Kendi nesnen tanınmıyorsa kendi etiketli görüntülerinle ince ayar yap (ultralytics belgeleri).
-  5. Görsel hakkında serbest soru soruluyorsa [08.7](#k08-7).
-- **Araçlar:** [ultralytics/ultralytics](./ultralytics__ultralytics/KART.md) · [opencv/opencv](./opencv__opencv/KART.md)
+  5. Videoda aynı nesneyi kareler boyunca izlemek gerekiyorsa izleyici ekle (roboflow/trackers, Apache-2.0); çözünürlüğü ve izleyiciyi kendi kamerandan birkaç dakikalık kayıtla seç.
+  6. Görsel hakkında serbest soru soruluyorsa [08.7](#k08-7).
+- **Araçlar:** [ultralytics/ultralytics](./ultralytics__ultralytics/KART.md) · [opencv/opencv](./opencv__opencv/KART.md) · [roboflow/trackers](./roboflow__trackers/KART.md)
 - **Alternatifler:** [rerun-io/rerun](./rerun-io__rerun/KART.md) (sonuçları görselleştirme)
 - **Çıktı:** İşaretlenmiş görüntüler ve sayım tablosu.
 - **Kontrol:** 10 görüntü gözle doğrulandı mı? ultralytics AGPL-3.0 lisanslı: kapalı bir üründe kullanmadan önce lisansı oku.

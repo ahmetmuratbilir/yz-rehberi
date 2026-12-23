@@ -87,7 +87,7 @@
 | [08.2 · Görsel üretmek](../dallar/08-tasarim-medya/GOREVLER.md#k08-2) | M | görsel üret, resim oluştur, illüstrasyon, kapak görseli, stable diffusion, logo taslağı |
 | [08.3 · Ses kaydını metne çevirmek](../dallar/08-tasarim-medya/GOREVLER.md#k08-3) | S | ses kaydı, transkript, deşifre, toplantı kaydı, kaydı yazıya dök, videoyu yazıya dök, altyazı çıkar |
 | [08.4 · Kısa video üretmek](../dallar/08-tasarim-medya/GOREVLER.md#k08-4) | M | video üret, kısa video, reels, shorts, tanıtım videosu, tiktok videosu |
-| [08.5 · Görüntüde nesne bulmak ve görüntü işlemek](../dallar/08-tasarim-medya/GOREVLER.md#k08-5) | M | nesne tespiti, nesneleri say, yolo, kamera görüntüsünde nesne, görüntü işleme yap, fotoğrafta nesne bul, opencv |
+| [08.5 · Görüntüde nesne bulmak ve görüntü işlemek](../dallar/08-tasarim-medya/GOREVLER.md#k08-5) | M | nesne tespiti, nesneleri say, yolo, kamera görüntüsünde nesne, görüntü işleme yap, fotoğrafta nesne bul, opencv, nesne takibi, insan takibi, kişi sayımı videoda |
 | [08.6 · Metni sese çevirmek ya da sesli asistan kurmak](../dallar/08-tasarim-medya/GOREVLER.md#k08-6) | M | seslendirme yap, metni sese çevir, tts, sesli asistan, sesli okuma, konuşma sesi üret |
 | [08.7 · Görseli anlamak: görsel arama, etiketleme, görsel soru-cevap](../dallar/08-tasarim-medya/GOREVLER.md#k08-7) | M | benzer görselleri bul, benzer fotoğrafları bul, görsel arama, fotoğrafları etiketle, görselde ne var, resmi açıkla, görselleri sınıflandır, ekran görüntüsünü oku, clip |
 

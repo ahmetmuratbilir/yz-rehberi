@@ -31720,6 +31720,112 @@
      ]
     }
    }
+  },
+  {
+   "ad": "roboflow/trackers",
+   "lisans": "Apache-2.0",
+   "yildiz": 4043,
+   "boyut_kb": 15923,
+   "dil": "Python",
+   "varsayilan_dal": "develop",
+   "aciklama": "Trackers gives you clean, modular re-implementations of leading multi-object tracking algorithms released under the permissive Apache 2.0 license. You combine them with any detection model you already use.",
+   "konular": [
+    "bot-sort",
+    "bytetrack",
+    "cbiou",
+    "dancetrack",
+    "mcbyte",
+    "mot17",
+    "multi-object-tracking",
+    "oc-sort",
+    "soccernet",
+    "sort",
+    "sportsmot",
+    "trackeval"
+   ],
+   "son_push": "2026-12-22",
+   "upstream_arsivli": false,
+   "dal": "08-tasarim-medya",
+   "tur": "kutuphane",
+   "halka": "B",
+   "katman": null,
+   "cekirdek": false,
+   "risk": null,
+   "mod": "tam",
+   "degerlendirme": null,
+   "sabit_sha": "3c160fdf338b5e75ced77027cf63a7d8c06b76e7",
+   "arsiv": {
+    "tarih": "2026-12-23",
+    "mod": "tam",
+    "atlanan_buyuk": [],
+    "atlanan_gecersiz_ad": [],
+    "gitattributes_kapatilan": 0,
+    "dosya": 297,
+    "boyut_kb": 5180,
+    "ozet": {
+     "giris": "Plug-and-play object tracking in Python (multi-object) for any detection model.",
+     "ozellikler": [
+      "Clean-room implementations. Every algorithm is re-implemented from the original paper — not vendored or wrapped. You can read it, understand it, and modify it.",
+      "Apache 2.0, no copyleft. Ship it inside closed-source products — unlike AGPL-3.0 alternatives such as BoxMOT.",
+      "Detector-agnostic. Works with YOLO, DETR, RT-DETR, or any model that produces bounding boxes. No inference library required or assumed.",
+      "supervision.Detections native. Plugs directly into the supervision ecosystem. Pass detections in, get tracked detections back — zero glue code.",
+      "Benchmarked across four datasets. MOT17, SportsMOT, SoccerNet, and DanceTrack — at default parameters and after hyperparameter tuning (McByte: defaults only, by design), so you kno",
+      "Tunable with one extra. Optuna-based hyperparameter search via trackers tune (pip install \"trackers[tune]\") so you can optimize for your specific scene and detector.",
+      "Camera motion compensation. BoT-SORT and McByte handle moving cameras natively, keeping track IDs stable even when the whole frame shifts.",
+      "Optional appearance ReID. BoT-SORT can fuse visual embeddings with motion for harder association scenes: install trackers[reid] (pulls in the reid package), pass an encoder name su"
+     ],
+     "ilk_maddeler": [
+      "New to tracking? Start with the tracking guide — it walks through the Python API and CLI end to end.",
+      "Want benchmarks? The tracker comparison covers all six algorithms across all four datasets, at default and tuned parameters, with guidance on which to pick for your scene.",
+      "Building a research pipeline? The evaluation guide and download guide cover the full offline benchmarking workflow.",
+      "Full API reference → trackers.roboflow.com",
+      "Try without installing → Hugging Face Playground — see it in action in your browser before writing any code.",
+      "Questions? Find us on Discord."
+     ],
+     "basliklar": [
+      [
+       1,
+       "trackers"
+      ],
+      [
+       2,
+       "Why trackers?"
+      ],
+      [
+       2,
+       "Install"
+      ],
+      [
+       2,
+       "Quick Start"
+      ],
+      [
+       2,
+       "Track from CLI"
+      ],
+      [
+       2,
+       "Algorithms"
+      ],
+      [
+       2,
+       "Evaluate"
+      ],
+      [
+       2,
+       "Download Datasets"
+      ],
+      [
+       2,
+       "Where to go next"
+      ],
+      [
+       2,
+       "Contributing"
+      ]
+     ]
+    }
+   }
   }
  ]
 }

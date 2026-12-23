@@ -15,5 +15,15 @@
   "tarih": "2026-12-16", "sentetik": true,
   "sonuc": "ölçülmedi (torch ~1 GB, disk yetmedi). Aynı ağırlıkların CTranslate2 sürümü faster-whisper small, 10 sentetik Türkçe seste kelime hatası %8,6–16,6 ile kart 08.3'ün geçici şampiyonu",
   "tuzaklar": ["Sayılar yanlış yazılabilir (619 → 'altı 119'); kart 08.3'ün Kontrol satırını mutlaka uygula"]
+ },
+ "roboflow/trackers": {
+  "tarih": "2026-12-15", "sentetik": false,
+  "sonuc": "MOT17 eğitim videolarında (MOTChallenge, Dendorfer vd. 2020, motchallenge.net; yalnızca sayılar) ultralytics'in AGPL izleyicisiyle aynı düzeyde (yolo11n: MOTA 0,517 / 0,522). Aynı dedektörle 9 karşılaştırmada ByteTrack MOTA'da 8'ini, OC-SORT kimlik sürekliliğinde (IDF1) 5'ini kazandı ve 7'sinde daha az kimlik değişimi yaptı",
+  "tuzaklar": ["Ziyaret ve bekleme ölçümünde göz hizası kamerada OC-SORT, küçük insanlı yüksek kamerada ByteTrack seç", "Ölçüm iki sahnede ve tek işlemcide yapıldı; kendi kameranda yeniden dene"]
+ },
+ "ultralytics/ultralytics": {
+  "tarih": "2026-12-15", "sentetik": false,
+  "sonuc": "MOT17 eğitim videolarında (MOTChallenge, Dendorfer vd. 2020, motchallenge.net; yalnızca sayılar) en iyi dedektör YOLO11s 1280 px. Yüksek kamerada 640 px'ten 1280 px'e çıkmak MOTA'yı 0,24'ten 0,45'e taşıdı. Lisansı temiz RF-DETR (Apache-2.0) göz hizasında başa baş, yüksek kamerada çöktü (0,16)",
+  "tuzaklar": ["AGPL-3.0: kapalı üründe kullanmadan önce lisans kararı ver", "CPU gerçek zamanlıya yetmez: YOLO11s 1280 px ~3 kare/sn, YOLO11n ~6 kare/sn; uçta GPU ya da NPU gerekir", "Tavana yakın kamerada giriş çözünürlüğü dedektör seçiminden daha belirleyici"]
  }
 }

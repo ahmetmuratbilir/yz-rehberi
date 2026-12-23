@@ -326,7 +326,7 @@ Güncel model listesi, kotalar ve anahtar durumu: `python -I araclar/devret.py l
 | 08.2 · Görsel üretmek | M | görsel üret, resim oluştur, illüstrasyon, kapak görseli, stable diffusion, logo taslağı |
 | 08.3 · Ses kaydını metne çevirmek | S | ses kaydı, transkript, deşifre, toplantı kaydı, kaydı yazıya dök, videoyu yazıya dök, altyazı çıkar |
 | 08.4 · Kısa video üretmek | M | video üret, kısa video, reels, shorts, tanıtım videosu, tiktok videosu |
-| 08.5 · Görüntüde nesne bulmak ve görüntü işlemek | M | nesne tespiti, nesneleri say, yolo, kamera görüntüsünde nesne, görüntü işleme yap, fotoğrafta nesne bul, opencv |
+| 08.5 · Görüntüde nesne bulmak ve görüntü işlemek | M | nesne tespiti, nesneleri say, yolo, kamera görüntüsünde nesne, görüntü işleme yap, fotoğrafta nesne bul, opencv, nesne takibi, insan takibi, kişi sayımı videoda |
 | 08.6 · Metni sese çevirmek ya da sesli asistan kurmak | M | seslendirme yap, metni sese çevir, tts, sesli asistan, sesli okuma, konuşma sesi üret |
 | 08.7 · Görseli anlamak: görsel arama, etiketleme, görsel soru-cevap | M | benzer görselleri bul, benzer fotoğrafları bul, görsel arama, fotoğrafları etiketle, görselde ne var, resmi açıkla, görselleri sınıflandır, ekran görüntüsünü oku, clip |
 
@@ -1048,7 +1048,7 @@ Güncel model listesi, kotalar ve anahtar durumu: `python -I araclar/devret.py l
 
 #### 08.5 · Görüntüde nesne bulmak ve görüntü işlemek
 
-- **Tetikleyiciler:** nesne tespiti, nesneleri say, yolo, kamera görüntüsünde nesne, görüntü işleme yap, fotoğrafta nesne bul, opencv
+- **Tetikleyiciler:** nesne tespiti, nesneleri say, yolo, kamera görüntüsünde nesne, görüntü işleme yap, fotoğrafta nesne bul, opencv, nesne takibi, insan takibi, kişi sayımı videoda
 - **Boy:** M
 - **Görev dağılımı:**
   - Beyin: Yöntemi seçmek, kodu yazmak, sonucu kontrol etmek.
@@ -1059,8 +1059,9 @@ Güncel model listesi, kotalar ve anahtar durumu: `python -I araclar/devret.py l
   2. Kırpma, boyutlandırma ya da renk işiyse model gerekmez: OpenCV ya da 11.7.
   3. Nesne bulmak için hazır bir YOLO modeliyle başla ve 10 görüntüde dene.
   4. Kendi nesnen tanınmıyorsa kendi etiketli görüntülerinle ince ayar yap (ultralytics belgeleri).
-  5. Görsel hakkında serbest soru soruluyorsa 08.7.
-- **Araçlar:** ultralytics/ultralytics · opencv/opencv
+  5. Videoda aynı nesneyi kareler boyunca izlemek gerekiyorsa izleyici ekle (roboflow/trackers, Apache-2.0); çözünürlüğü ve izleyiciyi kendi kamerandan birkaç dakikalık kayıtla seç.
+  6. Görsel hakkında serbest soru soruluyorsa 08.7.
+- **Araçlar:** ultralytics/ultralytics · opencv/opencv · roboflow/trackers
 - **Alternatifler:** rerun-io/rerun (sonuçları görselleştirme)
 - **Çıktı:** İşaretlenmiş görüntüler ve sayım tablosu.
 - **Kontrol:** 10 görüntü gözle doğrulandı mı? ultralytics AGPL-3.0 lisanslı: kapalı bir üründe kullanmadan önce lisansı oku.

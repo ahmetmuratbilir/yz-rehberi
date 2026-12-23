@@ -2,7 +2,14 @@
 
 > Ultralytics YOLO27, YOLO26, YOLO11, YOLOv8 — object detection, instance segmentation, semantic segmentation, image classification, pose estimation, object tracking
 
-**Durum: Kullanılabilir** · sınanmadı; README beyanına dayanıyor · son güncelleme 2026-11-25 · lisans AGPL-3.0 · [seçim kuralı](../../../00-dusunce-sistemi/guven-ve-risk.md#durum)
+**Durum: Kullanılabilir** · README beyanı; ölçüm var (2026-12-15), aşağıda · son güncelleme 2026-11-25 · lisans AGPL-3.0 · [seçim kuralı](../../../00-dusunce-sistemi/guven-ve-risk.md#durum)
+
+**Ölçüm (2026-12-15):** MOT17 eğitim videolarında (MOTChallenge, Dendorfer vd. 2020, motchallenge.net; yalnızca sayılar) en iyi dedektör YOLO11s 1280 px. Yüksek kamerada 640 px'ten 1280 px'e çıkmak MOTA'yı 0,24'ten 0,45'e taşıdı. Lisansı temiz RF-DETR (Apache-2.0) göz hizasında başa baş, yüksek kamerada çöktü (0,16)
+
+**Bilinen tuzaklar (ölçümde bulundu):**
+- AGPL-3.0: kapalı üründe kullanmadan önce lisans kararı ver
+- CPU gerçek zamanlıya yetmez: YOLO11s 1280 px ~3 kare/sn, YOLO11n ~6 kare/sn; uçta GPU ya da NPU gerekir
+- Tavana yakın kamerada giriş çözünürlüğü dedektör seçiminden daha belirleyici
 
 | Alan | Değer |
 |---|---|
@@ -25,7 +32,7 @@
 
 ## Değerlendirmemiz
 
-Henüz sınanmadı. Aşağıdakiler deponun kendi README beyanıdır [Doğrulanamadı]; kullanmadan önce lisansı ve son commit tarihini kontrol et.
+7 ölçütlü testte sınanmadı; ölçüm sonucu yukarıda. Aşağıdakiler deponun kendi README beyanıdır [Doğrulanamadı]; kullanmadan önce lisansı ve son commit tarihini kontrol et.
 
 ## Ne yapar? (README girişi)
 
